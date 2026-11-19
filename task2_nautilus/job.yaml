@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: askinder-task2-job
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pytorch
+          image: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+          # runs the script and stops, frees the gpu when done
+          command: ["bash", "-c", "pip install -q matplotlib && python cifar10train.py"]
+          workingDir: /data
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: askinder-task2
+        - name: dshm
+          emptyDir:
+            medium: Memory

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: askinder-task2-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: askinder-task2
+  template:
+    metadata:
+      labels:
+        app: askinder-task2
+    spec:
+      containers:
+        - name: pytorch
+          image: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+          command: ["sleep", "infinity"]  # fine for a deployment, never in a job
+          workingDir: /data
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "2"
+              memory: 8Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: dshm
+              mountPath: /dev/shm  # dataloader workers crash w/ the default 64MB
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: askinder-task2
+        - name: dshm
+          emptyDir:
+            medium: Memory

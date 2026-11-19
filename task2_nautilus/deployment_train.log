@@ -1,0 +1,30 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+Downloading https://cave.cs.toronto.edu/kriz/cifar-10-python.tar.gz to ./data/cifar-10-python.tar.gz
+Extracting ./data/cifar-10-python.tar.gz to ./data
+Files already downloaded and verified
+Device: cuda:0
+[1,  2000] loss: 2.239
+[1,  4000] loss: 1.889
+[1,  6000] loss: 1.701
+[1,  8000] loss: 1.593
+[1, 10000] loss: 1.543
+[1, 12000] loss: 1.465
+[2,  2000] loss: 1.433
+[2,  4000] loss: 1.385
+[2,  6000] loss: 1.349
+[2,  8000] loss: 1.333
+[2, 10000] loss: 1.347
+[2, 12000] loss: 1.307
+Finished Training
+Accuracy of the network on the 10000 test images: 54 %
+Accuracy for class: plane is 50.4 %
+Accuracy for class: car   is 63.0 %
+Accuracy for class: bird  is 41.4 %
+Accuracy for class: cat   is 23.7 %
+Accuracy for class: deer  is 46.7 %
+Accuracy for class: dog   is 48.6 %
+Accuracy for class: frog  is 71.3 %
+Accuracy for class: horse is 54.0 %
+Accuracy for class: ship  is 81.1 %
+Accuracy for class: truck is 69.7 %
+Total time: 888.23 seconds
