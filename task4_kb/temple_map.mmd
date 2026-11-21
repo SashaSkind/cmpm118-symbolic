@@ -1,0 +1,30 @@
+%% temple map, paste into https://mermaid.live to edit / export png
+graph TD
+  entrance(["🚪 entrance"])
+  hall["hall of echoes<br/>🔦 torch"]
+  snake["snake pit"]
+  cellar["flooded cellar<br/>🎒 sandbag"]
+  spider["spider tunnel"]
+  crypt["crypt<br/>☀️ sun amulet"]
+  ledge["chasm ledge"]
+  gate["sun gate"]
+  idol["🗿 idol chamber"]
+  boulder["boulder run"]
+  exit(["🌊 waterfall exit"])
+
+  entrance --- hall
+  hall ---|"🐍 snakes · needs torch"| snake
+  snake --- cellar
+  hall ---|"🕷️ spiders · needs torch"| spider
+  spider ---|"🌑 darkness · needs torch"| crypt
+  crypt --- ledge
+  ledge ---|"chasm · needs whip"| gate
+  gate ---|"sealed door · needs sun amulet"| idol
+  hall -.-|"☠️ poison darts · needs shield (none!)"| idol
+  idol ==>|"one-way slide"| boulder
+  boulder --- exit
+
+  linkStyle 8 stroke:#d33,stroke-width:2px
+  style idol fill:#f9d77e
+  style exit fill:#9fd8a8
+  style entrance fill:#cfe3ff
