@@ -1,0 +1,43 @@
+Translate the puzzle into a Prolog program: facts plus one query.
+
+Use ONLY these kinds of facts:
+passage(RoomA, RoomB, Hazard).   % two-way passage, Hazard = none if it is safe
+slide(From, To).                 % one-way passage
+item_in(Room, Item).             % an item lying in a room
+starts_with(Item).               % what the explorer carries at the start
+counters(Hazard, Item).          % carrying Item gets you past Hazard
+
+These predicates are already defined. Use them in the query, do NOT define them:
+can_reach(From, To)                       % the explorer can get from From to To
+can_reach_holding(From, To, Items)        % ...and arrive holding every item in the list Items
+can_reach_starting_with(Items, From, To)  % like can_reach, but starting with the list Items instead
+shortest_moves(From, To, N)               % N is the fewest moves from From to To
+blocked_by(From, To, Hazard, Item)        % the passage From-To has Hazard and needs Item
+unbeatable(Hazard)                        % no item the explorer has or can find counters Hazard
+You can also query the facts directly and use normal Prolog like N > 5 or \+ Goal.
+
+Write every name in lowercase_with_underscores.
+End with exactly one line:  query :- <goal>.
+The query must succeed exactly when the statement is true.
+Answer with one ```prolog code block and nothing else.
+------
+Puzzle:
+Lara explores an ice cave. She starts at the camp carrying a rope. A safe tunnel joins the camp and the frozen lake, where a pick axe lies. An ice wall blocks the way between the frozen lake and the crystal room. A cliff separates the camp from the old mine. A rope gets you down a cliff, and a pick axe breaks an ice wall. From the crystal room a one-way chute drops into the river. Lara picks up every item she finds.
+Statement:
+Lara can reach the crystal room from the camp.
+```prolog
+starts_with(rope).
+passage(camp, frozen_lake, none).
+item_in(frozen_lake, pick_axe).
+passage(frozen_lake, crystal_room, ice_wall).
+passage(camp, old_mine, cliff).
+counters(cliff, rope).
+counters(ice_wall, pick_axe).
+slide(crystal_room, river).
+query :- can_reach(camp, crystal_room).
+```
+------
+Puzzle:
+[[STORY]]
+Statement:
+[[STATEMENT]]

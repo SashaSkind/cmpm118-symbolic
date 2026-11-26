@@ -1,0 +1,8 @@
+Read the puzzle and decide if the statement is true or false.
+
+Puzzle:
+[[STORY]]
+Statement:
+[[STATEMENT]]
+
+Think it through step by step. Then finish with a last line that says exactly "Answer: True" or "Answer: False".

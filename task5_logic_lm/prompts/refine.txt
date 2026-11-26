@@ -1,0 +1,4 @@
+SWI-Prolog could not run your program. The error was:
+[[ERROR]]
+Fix the program. Keep the same fact types and the same predicates as before.
+Answer with the whole corrected program in one ```prolog code block and nothing else.

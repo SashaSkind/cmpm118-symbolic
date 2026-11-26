@@ -1,0 +1,29 @@
+{
+  "story": "Indiana Jones enters the Temple of the Jaguar at the entrance, carrying only his whip. A plain corridor leads from the entrance to the hall of echoes, where a torch lies on the floor. Three ways lead out of the hall. The first goes through a snake pit, and behind the snake pit a safe passage leads down to a flooded cellar, where a sandbag sits in the water. The second goes into the spider tunnel, which is crawling with spiders. The third is a shortcut straight to the idol chamber, but it is guarded by poison darts. From the spider tunnel, a passage through total darkness leads to the crypt, where the sun amulet rests. A safe passage connects the crypt to the chasm ledge. A chasm separates the chasm ledge from the sun gate, and a sealed door separates the sun gate from the idol chamber. From the idol chamber, a one-way slide drops down to the boulder run, and a safe path leads from the boulder run to the waterfall exit. Every passage can be walked in both directions, except the slide. A torch protects against snakes, spiders and darkness. The whip gets you across a chasm. The sun amulet opens the sealed door. Only a shield protects against poison darts. Indy picks up every item he finds.",
+  "problems": [
+    {"id": 1, "statement": "Indy can reach the idol chamber from the entrance.",
+     "gold_query": "can_reach(entrance, idol_chamber)", "label": true},
+    {"id": 2, "statement": "Indy can reach the idol chamber from the entrance while carrying the sandbag.",
+     "gold_query": "can_reach_holding(entrance, idol_chamber, [sandbag])", "label": true},
+    {"id": 3, "statement": "Indy can reach the flooded cellar from the entrance.",
+     "gold_query": "can_reach(entrance, flooded_cellar)", "label": true},
+    {"id": 4, "statement": "If Indy had entered the temple without his whip, he could still reach the idol chamber from the entrance.",
+     "gold_query": "can_reach_starting_with([], entrance, idol_chamber)", "label": false},
+    {"id": 5, "statement": "Indy can find an item somewhere in the temple that protects him from the poison darts.",
+     "gold_query": "counters(poison_darts, I), item_in(_, I)", "label": false},
+    {"id": 6, "statement": "The torch can be found in the hall of echoes.",
+     "gold_query": "item_in(hall_of_echoes, torch)", "label": true},
+    {"id": 7, "statement": "Indy can get from the boulder run back up to the idol chamber.",
+     "gold_query": "can_reach(boulder_run, idol_chamber)", "label": false},
+    {"id": 8, "statement": "The shortest route from the entrance to the idol chamber takes more than 6 moves.",
+     "gold_query": "shortest_moves(entrance, idol_chamber, N), N > 6", "label": false},
+    {"id": 9, "statement": "Going from the hall of echoes into the spider tunnel requires a torch.",
+     "gold_query": "blocked_by(hall_of_echoes, spider_tunnel, _, torch)", "label": true},
+    {"id": 10, "statement": "Indy can get from the idol chamber to the waterfall exit.",
+     "gold_query": "can_reach(idol_chamber, waterfall_exit)", "label": true},
+    {"id": 11, "statement": "The sun amulet opens the sealed door.",
+     "gold_query": "counters(sealed_door, sun_amulet)", "label": true},
+    {"id": 12, "statement": "Starting at the waterfall exit, Indy can walk back to the entrance.",
+     "gold_query": "can_reach(waterfall_exit, entrance)", "label": false}
+  ]
+}

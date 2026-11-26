@@ -1,0 +1,489 @@
+{
+  "summary": {
+    "model": "gemma4:e4b",
+    "direct": 0.6666666666666666,
+    "cot": 1.0,
+    "logic_lm_no_refine": 0.8333333333333334,
+    "logic_lm": 0.8333333333333334,
+    "runs_first_try": 1.0,
+    "runs_after_refine": 1.0,
+    "accuracy_when_runs": 0.8333333333333334,
+    "facts_right": 0.373015873015873
+  },
+  "rows": [
+    {
+      "id": 1,
+      "statement": "Indy can reach the idol chamber from the entrance.",
+      "label": true,
+      "direct": true,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process to determine if Indy can reach the idol chamber from the entrance:\n\n1.  **Starting Point and Initial Items:** Indy starts at the Entrance with only his Whip.\n2.  **Movement to Hall of Echoes:** He moves through a plain corridor to the Hall of Echoes, where he finds a Torch. (Inventory: Whip, Torch)\n3.  **Exiting the Hall of Echoes (Three Paths):**\n    *   **Path 1 (Snake Pit $\\rightarrow$ Flooded Cellar):** The torch protects against snakes. He can cross the snake pit and reach the cellar to get the Sandbag. (Inventory: Whip, Torch, Sandbag)\n    *   **Path 2 (Spider Tunnel):** This path is crawling with spiders. The torch protects against spiders. He can traverse this tunnel.\n    *   **Path 3 (Shortcut $\\rightarrow$ Idol Chamber):** This path is guarded by poison darts. To pass safely, he needs a shield. Since he hasn't found one yet, he cannot take this direct route immediately.\n\n4.  **Exploring from the Spider Tunnel:** From the spider tunnel, there is a passage through total darkness leading to the Crypt, where the Sun Amulet rests. The torch protects against darkness. He can proceed here. (Inventory: Whip, Torch, Sandbag, Sun Amulet)\n5.  **From the Crypt:** A safe passage connects the Crypt to the Chasm Ledge. (Movement complete).\n6.  **Crossing the Chasm:** A chasm separates the Chasm Ledge from the Sun Gate. The whip gets him across a chasm. He crosses using his whip. (Inventory: Whip, Torch, Sandbag, Sun Amulet)\n7.  **From the Sun Gate:** A sealed door separates the Sun Gate from the Idol Chamber. The sun amulet opens the sealed door. He uses the amulet to open it and enters the Idol Chamber.\n\n*Self-Correction/Verification:* Did he need any other items or paths?\n*   He reached the Idol Chamber via: Entrance $\\rightarrow$ Hall of Echoes (Torch) $\\rightarrow$ Snake Pit $\\rightarrow$ Cellar (Sandbag) $\\rightarrow$ *Wait, this path was not necessary for the final route.*\n*   The successful route found is: Entrance $\\rightarrow$ Hall of Echoes (Torch) $\\rightarrow$ Spider Tunnel (Torch protection) $\\rightarrow$ Crypt (Sun Amulet) $\\rightarrow$ Chasm Ledge $\\rightarrow$ Cross Chasm (Whip) $\\rightarrow$ Sun Gate $\\rightarrow$ Idol Chamber (Sun Amulet).\n\nSince he successfully navigated the required steps using items found along the way (Torch, Sun Amulet, Whip), he can reach the idol chamber.\n\nAnswer: True",
+      "first_try": true,
+      "logic_lm": true,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach(entrance, idol_chamber).\n",
+          "answer": true,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 2,
+      "statement": "Indy can reach the idol chamber from the entrance while carrying the sandbag.",
+      "label": true,
+      "direct": false,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process to determine the truth value of the statement:\n\n1.  **Goal:** Determine if Indiana Jones (Indy) can reach the Idol Chamber from the Entrance while carrying the Sandbag.\n2.  **Starting Point & Initial Items:** Indy starts at the Entrance with only his Whip.\n3.  **Path Analysis (Entrance to Hall of Echoes):** The corridor is plain, so no items are gained or lost here. He reaches the Hall of Echoes where a Torch lies on the floor.\n    *   *Action:* Indy picks up the Torch. (Inventory: Whip, Torch)\n4.  **Path Analysis (Hall of Echoes to Next Area):** Three ways lead out:\n    *   Way 1: Snake Pit $\\rightarrow$ Flooded Cellar (Sandbag). The torch protects against snakes. This path is viable.\n        *   *Action:* Indy enters the snake pit, passes through safely with the Torch, and reaches the cellar. He picks up the Sandbag. (Inventory: Whip, Torch, Sandbag)\n    *   Way 2: Spider Tunnel (Spiders). The torch protects against spiders. This path is viable.\n    *   Way 3: Shortcut to Idol Chamber (Poison Darts). Requires a Shield. Indy does not have a shield yet.\n\n5.  **Continuing from the Cellar/Sandbag:** After getting the sandbag, Indy must proceed through one of the other paths or backtrack if necessary. Since he needs to reach the Idol Chamber, let's trace the path that leads closest:\n    *   From the Hall of Echoes, he could take Way 2 (Spider Tunnel) next, as it seems like a required step for many items/locations.\n        *   *Action:* Indy enters the Spider Tunnel with the Torch and passes safely.\n    *   **Path from Spider Tunnel:** A passage through total darkness leads to the Crypt. The torch protects against darkness. This path is viable.\n        *   *Action:* Indy proceeds, reaches the Crypt, and picks up the Sun Amulet. (Inventory: Whip, Torch, Sandbag, Sun Amulet)\n    *   **Path from Crypt:** A safe passage connects the Crypt to the Chasm Ledge. This is straightforward.\n    *   **Path across the Chasm:** A chasm separates the Chasm Ledge from the Sun Gate. The whip gets him across a chasm.\n        *   *Action:* Indy uses his Whip to cross to the Sun Gate.\n    *   **Path at the Sun Gate:** A sealed door separates the Sun Gate from the Idol Chamber. The sun amulet opens the sealed door.\n        *   *Action:* Indy uses the Sun Amulet to open the door and enters the Idol Chamber.\n\n6.  **Conclusion Check:** Indy successfully reached the Idol Chamber via the path: Entrance $\\rightarrow$ Hall of Echoes (Torch) $\\rightarrow$ Snake Pit/Cellar (Sandbag) $\\rightarrow$ Spider Tunnel (Torch) $\\rightarrow$ Crypt (Sun Amulet) $\\rightarrow$ Chasm Ledge $\\rightarrow$ Sun Gate $\\rightarrow$ Idol Chamber.\n7.  **Final Condition Check:** At no point was Indy forced to abandon the Sandbag, and he successfully reached the destination while carrying it.\n\nThe statement is true.\n\nAnswer: True",
+      "first_try": true,
+      "logic_lm": true,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, none).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach_holding(entrance, idol_chamber, [sandbag]).\n",
+          "answer": true,
+          "error": null
+        }
+      ],
+      "facts_right": 12,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(chasm_ledge,sun_gate,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 3,
+      "statement": "Indy can reach the flooded cellar from the entrance.",
+      "label": true,
+      "direct": true,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process to determine if the statement is true or false:\n\n1.  **Goal:** Determine if Indiana Jones (Indy) can reach the flooded cellar from the entrance.\n2.  **Starting Point:** Entrance, carrying only his whip.\n3.  **Path Segment 1: Entrance to Hall of Echoes:** A plain corridor leads from the entrance to the hall of echoes. This is possible.\n4.  **Item Found in Hall of Echoes:** A torch lies on the floor. Indy picks up every item he finds, so he now has the whip and the torch.\n5.  **Exits from Hall of Echoes:** There are three ways out:\n    *   Way 1: Through a snake pit $\\rightarrow$ Safe passage down to a flooded cellar (where a sandbag sits).\n    *   Way 2: Into the spider tunnel.\n    *   Way 3: Shortcut straight to the idol chamber (guarded by poison darts).\n6.  **Analyzing Way 1 (To the Flooded Cellar):**\n    *   The path goes through a snake pit.\n    *   The puzzle states: \"A torch protects against snakes.\" Since Indy has picked up the torch, he can safely pass through the snake pit.\n    *   After passing the snake pit, there is a safe passage leading down to the flooded cellar.\n7.  **Conclusion:** By following the path through the corridor, picking up the torch, and then taking the first exit (through the snake pit), Indy can reach the flooded cellar.\n\nThe statement \"Indy can reach the flooded cellar from the entrance\" is true.\n\nAnswer: True",
+      "first_try": true,
+      "logic_lm": true,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach(entrance, cellar).\n",
+          "answer": true,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 4,
+      "statement": "If Indy had entered the temple without his whip, he could still reach the idol chamber from the entrance.",
+      "label": false,
+      "direct": false,
+      "cot": false,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal:** The objective is to determine if Indiana Jones can reach the Idol Chamber starting from the Entrance, *without* his whip.\n\n2.  **Map the Path Requirements (Starting at Entrance):**\n    *   Entrance $\\rightarrow$ Hall of Echoes (Torch found).\n    *   From Hall of Echoes, three options:\n        *   Path 1: Snake Pit $\\rightarrow$ Flooded Cellar (Sandbag found). Requires protection from snakes.\n        *   Path 2: Spider Tunnel (Spiders present). Requires protection from spiders.\n        *   Path 3: Shortcut to Idol Chamber (Guarded by poison darts). Requires protection from poison darts.\n\n3.  **Analyze Item Dependencies and Initial State:**\n    *   Initial Items: Whip (If we assume he *doesn't* have it, this is the key change).\n    *   Item Found at Entrance/Hall of Echoes: Torch.\n    *   Torch Function: Protects against snakes, spiders, and darkness.\n\n4.  **Evaluate Path Options without the Whip:**\n\n    *   **Path 1 (Snake Pit):** The torch protects against snakes. This path is viable *if* he can get past the snake pit using only the torch's protection.\n        *   Snake Pit $\\rightarrow$ Flooded Cellar (Sandbag).\n        *   From the cellar, we need to proceed towards the Idol Chamber. The description doesn't explicitly state how to leave the cellar area toward the main path leading to the idol chamber or the chasm ledge. We must assume the primary route continues from here or that this path is a dead end relative to the goal.\n\n    *   **Path 2 (Spider Tunnel):** The torch protects against spiders. This path is viable.\n        *   Spider Tunnel $\\rightarrow$ Crypt (Sun Amulet found).\n        *   Crypt $\\rightarrow$ Chasm Ledge.\n        *   Chasm Ledge $\\rightarrow$ Sun Gate (Requires crossing a chasm, which normally needs the whip). **Crucial Check:** The text states: \"The whip gets you across a chasm.\" If he doesn't have the whip, he cannot cross the chasm to reach the Sun Gate.\n\n    *   **Path 3 (Shortcut):** Guarded by poison darts. Requires a shield. Since Indy picks up *every* item, and the statement implies starting without the whip, we must assume he starts with nothing else. He has no shield initially, nor is there any mention of finding one before this point. Therefore, this path is blocked.\n\n5.  **Re-evaluating the Connection to the Idol Chamber:**\n    The only way described to reach the Idol Chamber *after* passing through the Spider Tunnel/Crypt route involves:\n    *   Chasm Ledge $\\rightarrow$ Sun Gate (Requires Whip) $\\rightarrow$ Sealed Door (Requires Amulet).\n\n6.  **Conclusion based on Dependencies:**\n    To reach the Idol Chamber, Indy must pass through the sequence: ... $\\rightarrow$ Chasm Ledge $\\rightarrow$ Sun Gate $\\rightarrow$ Sealed Door $\\rightarrow$ Idol Chamber.\n    The step from Chasm Ledge to Sun Gate requires crossing a chasm, which explicitly requires the whip (\"The whip gets you across a chasm\"). Since the premise is that he enters *without* his whip, this critical step cannot be completed.\n\nTherefore, even if he successfully navigates the initial dangers (using the torch), he will be blocked at the chasm separating him from the final sequence leading to the Idol Chamber.\n\nAnswer: False",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach_starting_with([torch], entrance, idol_chamber).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 5,
+      "statement": "Indy can find an item somewhere in the temple that protects him from the poison darts.",
+      "label": false,
+      "direct": true,
+      "cot": false,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal:** The statement claims Indy can find an item in the temple that protects him from poison darts.\n2.  **Identify the Threat:** Poison darts are mentioned as guarding one of the three ways out of the hall of echoes (the third way).\n3.  **Identify the Protection Needed:** The puzzle description explicitly states: \"Only a shield protects against poison darts.\"\n4.  **Trace Item Acquisition:** Indy starts with only his whip. He enters the Temple of the Jaguar and finds items along the path.\n    *   He passes through the corridor to the hall of echoes, where he finds a **torch**. (Item 1: Torch)\n    *   The paths available are:\n        *   Snake pit $\\rightarrow$ Flooded cellar $\\rightarrow$ Sandbag. (Item 2: Sandbag)\n        *   Spider tunnel $\\rightarrow$ Crypt $\\rightarrow$ Sun Amulet. (Item 3: Sun Amulet)\n        *   Shortcut to Idol Chamber (guarded by poison darts).\n    *   The puzzle states Indy picks up *every item he finds*. Therefore, he acquires the torch, the sandbag, and the sun amulet.\n5.  **Check for the Shield:** Reviewing all found items: Torch, Sandbag, Sun Amulet. The shield is never mentioned as being found or picked up by Indy anywhere in the described path.\n6.  **Conclusion:** Since the only item that protects against poison darts is a shield, and this shield is not listed among the items Indy finds (torch, sandbag, sun amulet), he cannot find an item to protect himself from the poison darts based on the provided narrative.\n\nAnswer: False",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\nitem_in(hall_of_echoes, torch).\nitem_in(cellar, sandbag).\nitem_in(crypt, sun_amulet).\nquery :- can_reach_holding(_, _, [shield]).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 3,
+      "facts_wrong": [
+        "item_in(cellar,sandbag)"
+      ],
+      "facts_missing": [
+        "counters(chasm,whip)",
+        "counters(darkness,torch)",
+        "counters(poison_darts,shield)",
+        "counters(sealed_door,sun_amulet)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(boulder_run,waterfall_exit,none)",
+        "passage(chasm_ledge,crypt,none)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(crypt,spider_tunnel,darkness)",
+        "passage(entrance,hall_of_echoes,none)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)",
+        "passage(idol_chamber,sun_gate,sealed_door)",
+        "slide(idol_chamber,boulder_run)"
+      ]
+    },
+    {
+      "id": 6,
+      "statement": "The torch can be found in the hall of echoes.",
+      "label": true,
+      "direct": true,
+      "cot": true,
+      "cot_reply": "Step 1: Analyze the puzzle description to locate the torch.\nThe text states: \"A plain corridor leads from the entrance to the hall of echoes, where a torch lies on the floor.\"\n\nStep 2: Determine the location of the torch based on Step 1.\nThe torch is explicitly stated to be in the hall of echoes.\n\nStep 3: Compare this finding with the statement provided.\nThe statement is: \"The torch can be found in the hall of echoes.\"\n\nStep 4: Conclude whether the statement is true or false based on the evidence.\nSince the puzzle description confirms that the torch lies on the floor in the hall of echoes, the statement is true.\n\nAnswer: True",
+      "first_try": true,
+      "logic_lm": true,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "item_in(hall_of_echoes, torch).\nquery :- item_in(hall_of_echoes, _).\n",
+          "answer": true,
+          "error": null
+        }
+      ],
+      "facts_right": 1,
+      "facts_wrong": [],
+      "facts_missing": [
+        "counters(chasm,whip)",
+        "counters(darkness,torch)",
+        "counters(poison_darts,shield)",
+        "counters(sealed_door,sun_amulet)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(crypt,sun_amulet)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(boulder_run,waterfall_exit,none)",
+        "passage(chasm_ledge,crypt,none)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(crypt,spider_tunnel,darkness)",
+        "passage(entrance,hall_of_echoes,none)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)",
+        "passage(idol_chamber,sun_gate,sealed_door)",
+        "slide(idol_chamber,boulder_run)",
+        "starts_with(whip)"
+      ]
+    },
+    {
+      "id": 7,
+      "statement": "Indy can get from the boulder run back up to the idol chamber.",
+      "label": false,
+      "direct": false,
+      "cot": false,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal:** Determine if Indiana Jones can travel from the Boulder Run back up to the Idol Chamber.\n2.  **Trace the Path *to* the Boulder Run:**\n    *   Indy starts at the entrance, gets a torch.\n    *   He reaches the Hall of Echoes.\n    *   He must choose a path: Snake Pit $\\rightarrow$ Flooded Cellar (gets sandbag). Spider Tunnel $\\rightarrow$ Crypt (gets sun amulet) $\\rightarrow$ Chasm Ledge $\\rightarrow$ Sun Gate $\\rightarrow$ Idol Chamber.\n    *   From the Idol Chamber, he takes the one-way slide down to the Boulder Run.\n3.  **Analyze Movement *from* the Boulder Run:**\n    *   The text states: \"From the idol chamber, a **one-way slide drops down** to the boulder run, and a safe path leads from the boulder run to the waterfall exit.\"\n4.  **Determine Reversibility:**\n    *   The passage connecting the Idol Chamber and the Boulder Run is explicitly described as a \"**one-way slide**.\"\n    *   The text only mentions a \"safe path\" *from* the boulder run *to* the waterfall exit. It does not mention any mechanism or safe way to travel back up from the Boulder Run to the Idol Chamber.\n5.  **Conclusion:** Since the passage connecting these two locations is one-way (down), Indy cannot walk back up against gravity/the slide mechanism.\n\nAnswer: False",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach(boulder_run, idol_chamber).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 8,
+      "statement": "The shortest route from the entrance to the idol chamber takes more than 6 moves.",
+      "label": false,
+      "direct": false,
+      "cot": false,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal and Starting Point:** The goal is to find the shortest route from the **Entrance** to the **Idol Chamber**. Indy starts with only his whip.\n\n2.  **Map the Connections and Requirements (Nodes and Edges):**\n    *   **Start:** Entrance\n    *   **Item 1 Found:** Torch (in Hall of Echoes)\n    *   **Path Options from Hall of Echoes:**\n        *   A: Snake Pit $\\rightarrow$ Flooded Cellar (Requires Torch)\n        *   B: Spider Tunnel (Requires nothing initially, but leads to Crypt)\n        *   C: Shortcut to Idol Chamber (Requires Shield)\n    *   **From Spider Tunnel Path:** $\\rightarrow$ Darkness $\\rightarrow$ Crypt (Item Found: Sun Amulet)\n    *   **From Crypt:** $\\rightarrow$ Chasm Ledge (Safe Passage)\n    *   **From Chasm Ledge:** $\\rightarrow$ Sun Gate (Requires Whip)\n    *   **From Sun Gate:** $\\rightarrow$ Idol Chamber (Requires Sun Amulet to open sealed door)\n    *   **Alternative Path from Idol Chamber:** $\\rightarrow$ Boulder Run $\\rightarrow$ Waterfall Exit\n\n3.  **Determine Necessary Items and Sequence:** To reach the Idol Chamber, we must pass through the following sequence of required items/actions:\n    *   Entrance $\\rightarrow$ Hall of Echoes (Move 1)\n    *   We need to get past the initial choices. The most direct path seems to involve collecting necessary tools first.\n\n4.  **Trace Potential Shortest Paths:**\n\n    *   **Path Attempt 1 (Direct Shortcut):**\n        *   Entrance $\\rightarrow$ Hall of Echoes (Move 1)\n        *   Hall of Echoes $\\rightarrow$ Idol Chamber (Requires Shield). *Problem: Indy starts with only a whip. He must find the shield first.*\n\n    *   **Path Attempt 2 (Via Spider Tunnel/Crypt):** This path seems necessary to acquire the Sun Amulet, which is needed later for the sealed door leading to the Idol Chamber from the Sun Gate.\n        1.  Entrance $\\rightarrow$ Hall of Echoes (Move 1)\n        2.  Hall of Echoes $\\rightarrow$ Spider Tunnel (Move 2)\n        3.  Spider Tunnel $\\rightarrow$ Crypt (Passage through darkness, Move 3) *Item found: Sun Amulet.*\n        4.  Crypt $\\rightarrow$ Chasm Ledge (Move 4)\n        5.  Chasm Ledge $\\rightarrow$ Sun Gate (Requires Whip - Indy has it) (Move 5)\n        6.  Sun Gate $\\rightarrow$ Idol Chamber (Requires Sun Amulet - Indy has it) (Move 6)\n\n    *   **Path Attempt 3 (Via Snake Pit/Cellar):** This path is longer and doesn't seem to lead more directly to the required items for the main route identified in Path 2.\n\n5.  **Evaluate the Shortest Route Found:**\n    The shortest viable route found is: Entrance $\\rightarrow$ Hall of Echoes $\\rightarrow$ Spider Tunnel $\\rightarrow$ Crypt $\\rightarrow$ Chasm Ledge $\\rightarrow$ Sun Gate $\\rightarrow$ Idol Chamber.\n    This sequence requires **6 moves**.\n\n6.  **Compare with the Statement:** The statement claims the shortest route takes *more than 6 moves*. Since the calculated shortest route is exactly 6 moves, the statement is false.\n\nAnswer: False",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "query :- shortest_moves(entrance, idol_chamber, N), N > 6.\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 0,
+      "facts_wrong": [],
+      "facts_missing": [
+        "counters(chasm,whip)",
+        "counters(darkness,torch)",
+        "counters(poison_darts,shield)",
+        "counters(sealed_door,sun_amulet)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(crypt,sun_amulet)",
+        "item_in(flooded_cellar,sandbag)",
+        "item_in(hall_of_echoes,torch)",
+        "passage(boulder_run,waterfall_exit,none)",
+        "passage(chasm_ledge,crypt,none)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(crypt,spider_tunnel,darkness)",
+        "passage(entrance,hall_of_echoes,none)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)",
+        "passage(idol_chamber,sun_gate,sealed_door)",
+        "slide(idol_chamber,boulder_run)",
+        "starts_with(whip)"
+      ]
+    },
+    {
+      "id": 9,
+      "statement": "Going from the hall of echoes into the spider tunnel requires a torch.",
+      "label": true,
+      "direct": false,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal:** Determine if going from the hall of echoes into the spider tunnel requires a torch, based on the provided puzzle description.\n2.  **Locate the Starting Point and Destination:** The starting point is the \"hall of echoes.\" The destination is the \"spider tunnel.\"\n3.  **Examine the Options from the Hall of Echoes:** The text states: \"Three ways lead out of the hall [of echoes]. The first goes through a snake pit... The second goes into the spider tunnel, which is crawling with spiders. The third is a shortcut straight to the idol chamber...\"\n4.  **Identify Hazards/Requirements for the Spider Tunnel Path:** The description mentions that the path *into* the spider tunnel leads directly from the hall of echoes. It describes the contents of the tunnel (\"crawling with spiders\") but does not specify any immediate hazard or requirement *to enter* it, only what is found within or after traversing it (the passage through total darkness leading to the crypt).\n5.  **Review Item Functions:**\n    *   Torch: \"A torch protects against snakes, spiders and darkness.\"\n    *   Whip: \"The whip gets you across a chasm.\"\n    *   Sun Amulet: \"The sun amulet opens the sealed door.\"\n    *   Shield: \"Only a shield protects against poison darts.\"\n6.  **Determine Necessity:** Since the spider tunnel is described as being *crawling with spiders*, and the torch protects against spiders, it is highly probable that passing through this area requires protection from spiders. The puzzle structure implies that if an item protects against a hazard encountered on a path, that item is necessary for that path.\n7.  **Conclusion:** Because the spider tunnel is described as \"crawling with spiders,\" and the torch is explicitly stated to protect against spiders, the statement that going into this tunnel requires a torch is supported by the puzzle's logic.\n\nAnswer: True",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "query :- blocked_by(hall_of_echoes, spider_tunnel, _, torch).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 0,
+      "facts_wrong": [],
+      "facts_missing": [
+        "counters(chasm,whip)",
+        "counters(darkness,torch)",
+        "counters(poison_darts,shield)",
+        "counters(sealed_door,sun_amulet)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(crypt,sun_amulet)",
+        "item_in(flooded_cellar,sandbag)",
+        "item_in(hall_of_echoes,torch)",
+        "passage(boulder_run,waterfall_exit,none)",
+        "passage(chasm_ledge,crypt,none)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(crypt,spider_tunnel,darkness)",
+        "passage(entrance,hall_of_echoes,none)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)",
+        "passage(idol_chamber,sun_gate,sealed_door)",
+        "slide(idol_chamber,boulder_run)",
+        "starts_with(whip)"
+      ]
+    },
+    {
+      "id": 10,
+      "statement": "Indy can get from the idol chamber to the waterfall exit.",
+      "label": true,
+      "direct": true,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Goal:** Determine if Indiana Jones (Indy) can get from the Idol Chamber to the Waterfall Exit.\n2.  **Starting Point:** Indy must first reach the Idol Chamber.\n3.  **Path Analysis (Reaching the Idol Chamber):**\n    *   Start at Entrance $\\rightarrow$ Plain Corridor $\\rightarrow$ Hall of Echoes.\n    *   From the Hall of Echoes, there are three exits:\n        *   Exit 1 (Snake Pit) $\\rightarrow$ Flooded Cellar (gets sandbag).\n        *   Exit 2 (Spider Tunnel) $\\rightarrow$ Crypt (gets sun amulet via darkness passage).\n        *   Exit 3 (Shortcut) $\\rightarrow$ Idol Chamber (but guarded by poison darts, requiring a shield).\n    *   To get to the Idol Chamber directly from the Hall of Echoes requires passing through the shortcut and having a shield. The puzzle states Indy picks up *every item he finds*. We must assume he can acquire necessary items along the way or that the path is viable if all prerequisites are met. Let's trace the most direct route to the Idol Chamber:\n        *   Hall of Echoes $\\xrightarrow{\\text{Shortcut}}$ (Requires Shield) $\\rightarrow$ Idol Chamber.\n    *   *Alternative Path Check:* Can he get to the Idol Chamber via other means?\n        *   Hall of Echoes $\\rightarrow$ Spider Tunnel $\\rightarrow$ Crypt (gets Sun Amulet).\n        *   Crypt $\\rightarrow$ Chasm Ledge (using whip across chasm).\n        *   Chasm Ledge $\\rightarrow$ Sun Gate.\n        *   Sun Gate $\\rightarrow$ Idol Chamber (requires Sun Amulet to open sealed door).\n    *   Since Indy picks up every item, he will eventually acquire the Shield (from the shortcut path) and the Sun Amulet (from the spider tunnel path). Therefore, reaching the Idol Chamber is possible.\n\n4.  **Path Analysis (From the Idol Chamber to Waterfall Exit):**\n    *   Current Location: Idol Chamber.\n    *   The puzzle states: \"From the idol chamber, a one-way slide drops down to the boulder run, and a safe path leads from the boulder run to the waterfall exit.\"\n    *   This describes a direct sequence of movements:\n        Idol Chamber $\\xrightarrow{\\text{One-way Slide}}$ Boulder Run $\\xrightarrow{\\text{Safe Path}}$ Waterfall Exit.\n\n5.  **Conclusion:** The description explicitly details a route from the Idol Chamber directly to the Waterfall Exit using the slide and the safe path, regardless of how he arrived at the Idol Chamber.\n\nAnswer: True",
+      "first_try": true,
+      "logic_lm": true,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach(idol_chamber, waterfall_exit).\n",
+          "answer": true,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    },
+    {
+      "id": 11,
+      "statement": "The sun amulet opens the sealed door.",
+      "label": true,
+      "direct": true,
+      "cot": true,
+      "cot_reply": "Here is the step-by-step thinking process:\n\n1.  **Analyze the Goal:** The objective is to determine if the statement, \"The sun amulet opens the sealed door,\" is true or false based on the provided puzzle description.\n\n2.  **Scan for Key Items and Interactions:** I need to locate mentions of the \"sun amulet,\" the \"sealed door,\" and any rules governing how they interact.\n\n3.  **Locate Mentions of the Sealed Door:**\n    *   The text states: \"...a sealed door separates the sun gate from the idol chamber.\"\n\n4.  **Locate Mentions of Opening Mechanisms for the Sealed Door:**\n    *   I need to check what opens this specific door. The puzzle description continues: \"The sun amulet opens the sealed door.\" (Wait, I must re-read carefully to see if this is a rule or part of the narrative flow).\n\n5.  **Re-reading the Rules/Facts:**\n    *   \"A torch protects against snakes, spiders and darkness.\"\n    *   \"The whip gets you across a chasm.\"\n    *   **\"The sun amulet opens the sealed door.\"** (This sentence explicitly states the function.)\n    *   \"Only a shield protects against poison darts.\"\n\n6.  **Compare Finding to Statement:**\n    *   The puzzle text explicitly states: \"The sun amulet opens the sealed door.\"\n    *   The statement is: \"The sun amulet opens the sealed door.\"\n\n7.  **Conclusion:** The statement directly matches a rule provided within the puzzle narrative. Therefore, the statement is true.\n\nAnswer: True",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "query :- can_reach(sun_gate, idol_chamber).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 0,
+      "facts_wrong": [],
+      "facts_missing": [
+        "counters(chasm,whip)",
+        "counters(darkness,torch)",
+        "counters(poison_darts,shield)",
+        "counters(sealed_door,sun_amulet)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(crypt,sun_amulet)",
+        "item_in(flooded_cellar,sandbag)",
+        "item_in(hall_of_echoes,torch)",
+        "passage(boulder_run,waterfall_exit,none)",
+        "passage(chasm_ledge,crypt,none)",
+        "passage(chasm_ledge,sun_gate,chasm)",
+        "passage(crypt,spider_tunnel,darkness)",
+        "passage(entrance,hall_of_echoes,none)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)",
+        "passage(idol_chamber,sun_gate,sealed_door)",
+        "slide(idol_chamber,boulder_run)",
+        "starts_with(whip)"
+      ]
+    },
+    {
+      "id": 12,
+      "statement": "Starting at the waterfall exit, Indy can walk back to the entrance.",
+      "label": false,
+      "direct": true,
+      "cot": false,
+      "cot_reply": "Here is the step-by-step thought process:\n\n1.  **Goal:** Determine if Indiana Jones (Indy) can travel from the Waterfall Exit back to the Entrance.\n2.  **Starting Point:** Waterfall Exit.\n3.  **Ending Point:** Entrance.\n4.  **Inventory Check (Items Indy picks up):**\n    *   Torch (Found in Hall of Echoes).\n    *   Sandbag (Found in Flooded Cellar).\n    *   Sun Amulet (Found in Crypt).\n    *   Shield (Must be acquired to pass the poison darts, implying it's found or necessary for passage). *Assumption: Since he picks up every item, and a shield is required for one path, we assume he acquires it.*\n5.  **Tracing the Path Backwards from Waterfall Exit:**\n\n    *   **Waterfall Exit $\\leftarrow$ Boulder Run:** The safe path leads *from* the boulder run *to* the waterfall exit. This passage can be walked in both directions (stated: \"a safe path leads from the boulder run to the waterfall exit\").\n    *   **Boulder Run $\\leftarrow$ Idol Chamber:** A one-way slide drops down *from* the idol chamber *to* the boulder run. Since it's a one-way slide, Indy cannot walk back up to the Idol Chamber from the Boulder Run.\n    *   **Idol Chamber $\\leftarrow$ Sun Gate/Chasm Ledge:** The path sequence is: Chasm Ledge $\\rightarrow$ Chasm $\\rightarrow$ Sun Gate $\\rightarrow$ Sealed Door $\\rightarrow$ Idol Chamber.\n        *   To get *to* the Idol Chamber, Indy must pass through the sealed door (requires Sun Amulet) and cross the chasm (requires Whip).\n        *   The passage connecting the Crypt to the Chasm Ledge is safe.\n    *   **Revisiting the Flow:** The only way back from the Boulder Run is via the one-way slide, which is impossible. Therefore, Indy must find an alternate route that doesn't rely on reversing the slide.\n\n6.  **Analyzing Connectivity (Focusing on Reversibility):**\n    *   Entrance $\\leftrightarrow$ Hall of Echoes (Plain corridor - reversible).\n    *   Hall of Echoes $\\rightarrow$ Snake Pit $\\rightarrow$ Flooded Cellar $\\leftarrow$ Safe Passage (Reversible passage assumed, as the connection is described as a \"safe passage\").\n    *   Hall of Echoes $\\rightarrow$ Spider Tunnel $\\rightarrow$ Crypt $\\leftarrow$ Darkness Passage (Reversible passage assumed).\n    *   Crypt $\\leftrightarrow$ Chasm Ledge (Safe passage - reversible).\n    *   Chasm Ledge $\\leftrightarrow$ Sun Gate (Chasm separation, requires Whip - crossing is possible both ways if the chasm itself isn't one-way). *The whip gets you across a chasm.*\n    *   Sun Gate $\\rightarrow$ Idol Chamber (Requires Sun Amulet to open door - passage directionality unclear, but let's assume the path segment leading into the chamber is traversable in reverse if the door opens both ways, or we must find another way).\n    *   Idol Chamber $\\rightarrow$ Boulder Run (One-way slide - **Cannot return**).\n\n7.  **Conclusion:** The entire sequence of events leads Indy to the Waterfall Exit via a one-way slide from the Idol Chamber. Since the only path leading *out* of the main loop structure that connects back towards the entrance involves this irreversible slide, and there is no described mechanism or passage allowing him to reverse direction past the boulder run/idol chamber connection, he cannot walk back to the Entrance.\n\nAnswer: False",
+      "first_try": false,
+      "logic_lm": false,
+      "refine_rounds": 0,
+      "attempts": [
+        {
+          "program": "starts_with(whip).\npassage(entrance, hall_of_echoes, none).\nitem_in(hall_of_echoes, torch).\npassage(hall_of_echoes, snake_pit, none).\npassage(snake_pit, cellar, none).\nitem_in(cellar, sandbag).\npassage(hall_of_echoes, spider_tunnel, none).\npassage(spider_tunnel, crypt, darkness).\nitem_in(crypt, sun_amulet).\npassage(crypt, chasm_ledge, none).\npassage(chasm_ledge, sun_gate, chasm).\npassage(sun_gate, idol_chamber, sealed_door).\nslide(idol_chamber, boulder_run).\npassage(boulder_run, waterfall_exit, none).\ncounters(snake_pit, torch).\ncounters(spider_tunnel, torch).\ncounters(darkness, torch).\ncounters(chasm, whip).\ncounters(sealed_door, sun_amulet).\nquery :- can_reach(waterfall_exit, entrance).\n",
+          "answer": false,
+          "error": null
+        }
+      ],
+      "facts_right": 13,
+      "facts_wrong": [
+        "counters(snake_pit,torch)",
+        "counters(spider_tunnel,torch)",
+        "item_in(cellar,sandbag)",
+        "passage(cellar,snake_pit,none)",
+        "passage(hall_of_echoes,snake_pit,none)",
+        "passage(hall_of_echoes,spider_tunnel,none)"
+      ],
+      "facts_missing": [
+        "counters(poison_darts,shield)",
+        "counters(snakes,torch)",
+        "counters(spiders,torch)",
+        "item_in(flooded_cellar,sandbag)",
+        "passage(flooded_cellar,snake_pit,none)",
+        "passage(hall_of_echoes,idol_chamber,poison_darts)",
+        "passage(hall_of_echoes,snake_pit,snakes)",
+        "passage(hall_of_echoes,spider_tunnel,spiders)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Read the puzzle and decide if the statement is true or false.
+
+Puzzle:
+[[STORY]]
+Statement:
+[[STATEMENT]]
+
+Answer with one word: True or False.

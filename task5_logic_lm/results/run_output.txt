@@ -1,0 +1,33 @@
+
+gemma4:e4b
+  # 1  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 13/21)  37s
+  # 2  direct X    cot ok   logic-lm ok  (fixes: 0, facts 12/21)  33s
+  # 3  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 13/21)  22s
+  # 4  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 13/21)  37s
+  # 5  direct X    cot ok   logic-lm ok  (fixes: 0, facts 3/21)  18s
+  # 6  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 1/21)  9s
+  # 7  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 13/21)  21s
+  # 8  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 0/21)  28s
+  # 9  direct X    cot ok   logic-lm X   (fixes: 0, facts 0/21)  18s
+  #10  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 13/21)  29s
+  #11  direct ok   cot ok   logic-lm X   (fixes: 0, facts 0/21)  15s
+  #12  direct X    cot ok   logic-lm ok  (fixes: 0, facts 13/21)  36s
+
+llama3.1:8b
+  # 1  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 11/21)  36s
+  # 2  direct X    cot ok   logic-lm err (fixes: 3, facts 9/21)  57s
+  # 3  direct X    cot ok   logic-lm ok  (fixes: 0, facts 11/21)  23s
+  # 4  direct ok   cot X    logic-lm ok  (fixes: 0, facts 10/21)  16s
+  # 5  direct ok   cot err  logic-lm X   (fixes: 0, facts 10/21)  93s
+  # 6  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 9/21)  14s
+  # 7  direct ok   cot X    logic-lm err (fixes: 3, facts 11/21)  59s
+  # 8  direct ok   cot err  logic-lm X   (fixes: 0, facts 9/21)  94s
+  # 9  direct X    cot ok   logic-lm X   (fixes: 0, facts 7/21)  17s
+  #10  direct ok   cot ok   logic-lm ok  (fixes: 1, facts 10/21)  36s
+  #11  direct ok   cot ok   logic-lm ok  (fixes: 0, facts 10/21)  18s
+  #12  direct ok   cot err  logic-lm ok  (fixes: 0, facts 10/21)  93s
+
+| model | direct | CoT | Logic-LM (no refine) | Logic-LM | runs 1st try | runs after refine | acc when runs | facts right |
+|---|---|---|---|---|---|---|---|---|
+| gemma4:e4b | 67% | 100% | 83% | 83% | 100% | 100% | 83% | 37% |
+| llama3.1:8b | 75% | 58% | 67% | 67% | 75% | 83% | 70% | 46% |
