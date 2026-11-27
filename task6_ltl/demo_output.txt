@@ -1,0 +1,34 @@
+
+checking specs on routes:
+
+mission_route: [entrance,hall_of_echoes,snake_pit,flooded_cellar,snake_pit,hall_of_echoes,spider_tunnel,crypt,chasm_ledge,sun_gate,idol_chamber,boulder_run,waterfall_exit]
+   ok    mission
+   ok    sandbag_first
+   ok    no_darts
+   ok    no_going_back
+   ok    keep_whip
+   FAIL  crypt_before_snakes
+
+shortest_to_idol: [entrance,hall_of_echoes,spider_tunnel,crypt,chasm_ledge,sun_gate,idol_chamber]
+   FAIL  mission
+   FAIL  sandbag_first
+   ok    no_darts
+   ok    no_going_back
+   ok    keep_whip
+   ok    crypt_before_snakes
+
+dart_run: [entrance,hall_of_echoes,idol_chamber,boulder_run,waterfall_exit]
+   FAIL  mission
+   FAIL  sandbag_first
+   FAIL  no_darts
+   ok    no_going_back
+   ok    keep_whip
+   FAIL  crypt_before_snakes
+
+planning from specs (entrance -> waterfall_exit):
+
+mission (12 moves):
+   [entrance,hall_of_echoes,snake_pit,flooded_cellar,snake_pit,hall_of_echoes,spider_tunnel,crypt,chasm_ledge,sun_gate,idol_chamber,boulder_run,waterfall_exit]
+
+crypt_before_snakes (8 moves):
+   [entrance,hall_of_echoes,spider_tunnel,crypt,chasm_ledge,sun_gate,idol_chamber,boulder_run,waterfall_exit]

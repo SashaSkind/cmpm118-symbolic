@@ -1,0 +1,212 @@
+{
+  "gemma4:e4b": [
+    {
+      "rule": "Indy eventually reaches the idol chamber.",
+      "gold": [
+        "F idol"
+      ],
+      "llm": "F(idol)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "Indy never enters the snake pit.",
+      "gold": [
+        "G !snakes"
+      ],
+      "llm": "G(!snakes)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "Indy does not enter the idol chamber until he has the sandbag.",
+      "gold": [
+        "!idol U sandbag"
+      ],
+      "llm": "G(idol -> (sandbag U true))",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Once Indy has the sandbag, he keeps it forever.",
+      "gold": [
+        "G(sandbag -> G sandbag)"
+      ],
+      "llm": "sandbag -> G(sandbag)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy never goes from the hall straight into the idol chamber.",
+      "gold": [
+        "G(hall -> X !idol)"
+      ],
+      "llm": "G((hall & !whip) -> X(!idol))",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "After Indy reaches the boulder run, he is never in the idol chamber again.",
+      "gold": [
+        "G(boulder -> G !idol)",
+        "G(boulder -> X G !idol)"
+      ],
+      "llm": "X(boulder & !F(idol))",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy visits the crypt before he ever enters the snake pit.",
+      "gold": [
+        "!snakes U crypt"
+      ],
+      "llm": "G(at\\_snake\\_pit $\\rightarrow$ (F (not at\\_crypt) $\\land$ (at\\_crypt $\\text{ W } \\neg \\text{at\\_snake\\_pit})) )",
+      "fixes": 2,
+      "parse_error": ">>> G(at\\_snake\\_pit $\\rightarrow$ (F (not at\\_crypt) $\\land$ (at\\_crypt $\\text{ W } \\neg \\text{at\\_snake\\_pit})) )\n        ^\nsyntax error, unexpected invalid token\n\n>>> G(at\\_snake\\_pit $\\rightarrow$ (F (not at\\_crypt) $\\land$ (at\\_crypt $\\text{ W } \\neg \\text{at\\_snake\\_pit})) )\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nignoring this\n\n>>> G(at\\_snake\\_pit $\\rightarrow$ (F (not at\\_crypt) $\\land$ (at\\_crypt $\\text{ W } \\neg \\text{at\\_snake\\_pit})) )\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nignoring trailing garbage",
+      "right": false
+    },
+    {
+      "rule": "Indy reaches the idol chamber holding the sandbag, and later reaches the exit.",
+      "gold": [
+        "F(idol & sandbag & F exit)",
+        "F(idol & sandbag & X F exit)"
+      ],
+      "llm": "(idol & sandbag) U (exit)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy always carries his whip.",
+      "gold": [
+        "G whip"
+      ],
+      "llm": "G(whip)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "If Indy ever enters the snake pit, he must eventually reach the exit.",
+      "gold": [
+        "F snakes -> F exit",
+        "G(snakes -> F exit)"
+      ],
+      "llm": "\\text{snakes} \\implies \\text{F}(\\text{exit})",
+      "fixes": 2,
+      "parse_error": ">>> \\text{snakes} \\implies \\text{F}(\\text{exit})\n    ^\nsyntax error, unexpected invalid token\n\n>>> \\text{snakes} \\implies \\text{F}(\\text{exit})\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nignoring trailing garbage",
+      "right": false
+    }
+  ],
+  "llama3.1:8b": [
+    {
+      "rule": "Indy eventually reaches the idol chamber.",
+      "gold": [
+        "F idol"
+      ],
+      "llm": "F(idol)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "Indy never enters the snake pit.",
+      "gold": [
+        "G !snakes"
+      ],
+      "llm": "\u00acX(snakes)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy does not enter the idol chamber until he has the sandbag.",
+      "gold": [
+        "!idol U sandbag"
+      ],
+      "llm": "\u00acidol U sandbag",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "Once Indy has the sandbag, he keeps it forever.",
+      "gold": [
+        "G(sandbag -> G sandbag)"
+      ],
+      "llm": "F(sandbag) & G(sandbag)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy never goes from the hall straight into the idol chamber.",
+      "gold": [
+        "G(hall -> X !idol)"
+      ],
+      "llm": "\u00ac(hall & X(idol))",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "After Indy reaches the boulder run, he is never in the idol chamber again.",
+      "gold": [
+        "G(boulder -> G !idol)",
+        "G(boulder -> X G !idol)"
+      ],
+      "llm": "G(boulder U \u00acidol)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy visits the crypt before he ever enters the snake pit.",
+      "gold": [
+        "!snakes U crypt"
+      ],
+      "llm": "F(crypt) & X(!snakes | sandbag)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy reaches the idol chamber holding the sandbag, and later reaches the exit.",
+      "gold": [
+        "F(idol & sandbag & F exit)",
+        "F(idol & sandbag & X F exit)"
+      ],
+      "llm": "(idol & sandbag) & F(exit)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": false
+    },
+    {
+      "rule": "Indy always carries his whip.",
+      "gold": [
+        "G whip"
+      ],
+      "llm": "G(whip)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    },
+    {
+      "rule": "If Indy ever enters the snake pit, he must eventually reach the exit.",
+      "gold": [
+        "F snakes -> F exit",
+        "G(snakes -> F exit)"
+      ],
+      "llm": "F(snakes) -> F(exit)",
+      "fixes": 0,
+      "parse_error": null,
+      "right": true
+    }
+  ]
+}
