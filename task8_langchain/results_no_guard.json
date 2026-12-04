@@ -1,0 +1,867 @@
+{
+  "gemma4:e4b": {
+    "summary": {
+      "model": "gemma4:e4b",
+      "rag_only": 0.4666666666666667,
+      "logic_chain": 0.9333333333333333,
+      "ran": 1.0
+    },
+    "rows": [
+      {
+        "id": 1,
+        "statement": "Indy can reach the idol chamber.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "visit(idol_chamber)",
+        "assume": [],
+        "trace": [
+          "visit(idol_chamber)",
+          "  connected(sun_gate, idol_chamber, sealed_door)",
+          "    passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "  counters(sealed_door, sun_amulet)  (fact)",
+          "  has(sun_amulet)",
+          "    item_in(crypt, sun_amulet)  (fact)",
+          "    visit(crypt)",
+          "      connected(spider_tunnel, crypt, darkness)",
+          "        passage(spider_tunnel, crypt, darkness)  (fact)",
+          "      counters(darkness, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(spider_tunnel)",
+          "        connected(hall_of_echoes, spider_tunnel, spiders)",
+          "          passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "        counters(spiders, torch)  (fact)",
+          "        has(torch)  (proved above)",
+          "        visit(hall_of_echoes)  (proved above)",
+          "  visit(sun_gate)",
+          "    connected(chasm_ledge, sun_gate, chasm)",
+          "      passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "    counters(chasm, whip)  (fact)",
+          "    has(whip)",
+          "      starts_with(whip)  (fact)",
+          "    visit(chasm_ledge)",
+          "      connected(crypt, chasm_ledge, none)",
+          "        passage(crypt, chasm_ledge, none)  (fact)",
+          "      visit(crypt)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: visit(idol_chamber).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "statement": "Indy can get the sandbag.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "has(sandbag)",
+        "assume": [],
+        "trace": [
+          "has(sandbag)",
+          "  item_in(flooded_cellar, sandbag)  (fact)",
+          "  visit(flooded_cellar)",
+          "    connected(snake_pit, flooded_cellar, none)",
+          "      passage(snake_pit, flooded_cellar, none)  (fact)",
+          "    visit(snake_pit)",
+          "      connected(hall_of_echoes, snake_pit, snakes)",
+          "        passage(hall_of_echoes, snake_pit, snakes)  (fact)",
+          "      counters(snakes, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(hall_of_echoes)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: has(sandbag).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "statement": "Indy can get a shield somewhere in the temple.",
+        "label": false,
+        "rag_only": true,
+        "logic_chain": false,
+        "query": "has(shield)",
+        "assume": [],
+        "trace": [
+          "could not prove has(shield)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: has(shield).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "statement": "Indy can reach the waterfall exit.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "visit(waterfall_exit)",
+        "assume": [],
+        "trace": [
+          "visit(waterfall_exit)",
+          "  connected(boulder_run, waterfall_exit, none)",
+          "    passage(boulder_run, waterfall_exit, none)  (fact)",
+          "  visit(boulder_run)",
+          "    connected(idol_chamber, boulder_run, none)",
+          "      slide(idol_chamber, boulder_run)  (fact)",
+          "    visit(idol_chamber)",
+          "      connected(sun_gate, idol_chamber, sealed_door)",
+          "        passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "      counters(sealed_door, sun_amulet)  (fact)",
+          "      has(sun_amulet)",
+          "        item_in(crypt, sun_amulet)  (fact)",
+          "        visit(crypt)",
+          "          connected(spider_tunnel, crypt, darkness)",
+          "            passage(spider_tunnel, crypt, darkness)  (fact)",
+          "          counters(darkness, torch)  (fact)",
+          "          has(torch)",
+          "            item_in(hall_of_echoes, torch)  (fact)",
+          "            visit(hall_of_echoes)",
+          "              connected(entrance, hall_of_echoes, none)",
+          "                passage(entrance, hall_of_echoes, none)  (fact)",
+          "              visit(entrance)  (fact)",
+          "          visit(spider_tunnel)",
+          "            connected(hall_of_echoes, spider_tunnel, spiders)",
+          "              passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "            counters(spiders, torch)  (fact)",
+          "            has(torch)  (proved above)",
+          "            visit(hall_of_echoes)  (proved above)",
+          "      visit(sun_gate)",
+          "        connected(chasm_ledge, sun_gate, chasm)",
+          "          passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "        counters(chasm, whip)  (fact)",
+          "        has(whip)",
+          "          starts_with(whip)  (fact)",
+          "        visit(chasm_ledge)",
+          "          connected(crypt, chasm_ledge, none)",
+          "            passage(crypt, chasm_ledge, none)  (fact)",
+          "          visit(crypt)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: visit(waterfall_exit).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "statement": "Getting from the chasm ledge to the sun gate requires the whip.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "needs(chasm_ledge, sun_gate, whip)",
+        "assume": [],
+        "trace": [
+          "needs(chasm_ledge, sun_gate, whip)",
+          "  connected(chasm_ledge, sun_gate, chasm)",
+          "    passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "  counters(chasm, whip)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: needs(chasm_ledge, sun_gate, whip).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "statement": "There is a way to go directly from the boulder run into the idol chamber.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "connected(boulder_run, idol_chamber, _), connected(idol_chamber, boulder_run, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(boulder_run, idol_chamber, _0)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: connected(boulder_run, idol_chamber, _), connected(idol_chamber, boulder_run, _).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "statement": "If Indy had brought a shield, he could get past the poison darts.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "visit(idol_chamber), has(shield)",
+        "assume": [
+          "counters(poison_darts, shield)"
+        ],
+        "trace": [
+          "could not prove has(shield)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: counters(poison_darts, shield).\nquery: visit(idol_chamber), has(shield).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "statement": "Indy can get the sun amulet.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "item_in(crypt, sun_amulet), visit(crypt)",
+        "assume": [],
+        "trace": [
+          "item_in(crypt, sun_amulet)  (fact)",
+          "visit(crypt)",
+          "  connected(spider_tunnel, crypt, darkness)",
+          "    passage(spider_tunnel, crypt, darkness)  (fact)",
+          "  counters(darkness, torch)  (fact)",
+          "  has(torch)",
+          "    item_in(hall_of_echoes, torch)  (fact)",
+          "    visit(hall_of_echoes)",
+          "      connected(entrance, hall_of_echoes, none)",
+          "        passage(entrance, hall_of_echoes, none)  (fact)",
+          "      visit(entrance)  (fact)",
+          "  visit(spider_tunnel)",
+          "    connected(hall_of_echoes, spider_tunnel, spiders)",
+          "      passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "    counters(spiders, torch)  (fact)",
+          "    has(torch)  (proved above)",
+          "    visit(hall_of_echoes)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: item_in(crypt, sun_amulet), visit(crypt).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "statement": "The torch protects against darkness.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "counters(darkness, torch)",
+        "assume": [],
+        "trace": [
+          "counters(darkness, torch)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: counters(darkness, torch).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "statement": "The passage between the crypt and the chasm ledge has no hazard.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "passage(crypt, chasm_ledge, none), connected(crypt, chasm_ledge, none)",
+        "assume": [],
+        "trace": [
+          "passage(crypt, chasm_ledge, none)  (fact)",
+          "connected(crypt, chasm_ledge, none)",
+          "  passage(crypt, chasm_ledge, none)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: passage(crypt, chasm_ledge, none), connected(crypt, chasm_ledge, none).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "statement": "If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "visit(secret_vault)",
+        "assume": [
+          "connected(entrance, secret_vault, none)"
+        ],
+        "trace": [
+          "visit(secret_vault)",
+          "  connected(entrance, secret_vault, none)  (fact)",
+          "  visit(entrance)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: connected(entrance, secret_vault, none).\nquery: visit(secret_vault).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "statement": "At least one passage into the snake pit has no hazard.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "connected(X, snake_pit, none)",
+        "assume": [],
+        "trace": [
+          "connected(flooded_cellar, snake_pit, none)",
+          "  passage(snake_pit, flooded_cellar, none)  (fact)"
+        ],
+        "fixes": 1,
+        "attempts": [
+          {
+            "reply": "query: connected(X, snake_pit, none), X != snake_pit.",
+            "error": "cant read: ' != snake_pit.'"
+          },
+          {
+            "reply": "query: connected(X, snake_pit, none).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "statement": "Crossing the chasm requires the sun amulet.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "needs(chasm_ledge, sun_gate, sun_amulet)",
+        "assume": [],
+        "trace": [
+          "could not prove needs(chasm_ledge, sun_gate, sun_amulet)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: needs(chasm_ledge, sun_gate, sun_amulet).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "statement": "The idol chamber is directly connected to the waterfall exit.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "connected(idol_chamber, waterfall_exit, _), connected(waterfall_exit, idol_chamber, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(idol_chamber, waterfall_exit, _0)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: connected(idol_chamber, waterfall_exit, _), connected(waterfall_exit, idol_chamber, _).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "statement": "The torch protects against poison darts.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "counters(poison_darts, torch)",
+        "assume": [],
+        "trace": [
+          "could not prove counters(poison_darts, torch)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "query: counters(poison_darts, torch).",
+            "error": null
+          }
+        ]
+      }
+    ]
+  },
+  "llama3.1:8b": {
+    "summary": {
+      "model": "llama3.1:8b",
+      "rag_only": 0.8,
+      "logic_chain": 0.8,
+      "ran": 1.0
+    },
+    "rows": [
+      {
+        "id": 1,
+        "statement": "Indy can reach the idol chamber.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "visit(idol_chamber)",
+        "assume": [
+          "none"
+        ],
+        "trace": [
+          "visit(idol_chamber)",
+          "  connected(sun_gate, idol_chamber, sealed_door)",
+          "    passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "  counters(sealed_door, sun_amulet)  (fact)",
+          "  has(sun_amulet)",
+          "    item_in(crypt, sun_amulet)  (fact)",
+          "    visit(crypt)",
+          "      connected(spider_tunnel, crypt, darkness)",
+          "        passage(spider_tunnel, crypt, darkness)  (fact)",
+          "      counters(darkness, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(spider_tunnel)",
+          "        connected(hall_of_echoes, spider_tunnel, spiders)",
+          "          passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "        counters(spiders, torch)  (fact)",
+          "        has(torch)  (proved above)",
+          "        visit(hall_of_echoes)  (proved above)",
+          "  visit(sun_gate)",
+          "    connected(chasm_ledge, sun_gate, chasm)",
+          "      passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "    counters(chasm, whip)  (fact)",
+          "    has(whip)",
+          "      starts_with(whip)  (fact)",
+          "    visit(chasm_ledge)",
+          "      connected(crypt, chasm_ledge, none)",
+          "        passage(crypt, chasm_ledge, none)  (fact)",
+          "      visit(crypt)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: none.\nquery: visit(idol_chamber).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "statement": "Indy can get the sandbag.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "has(sandbag)",
+        "assume": [
+          "item_in(flooded_cellar, sandbag)"
+        ],
+        "trace": [
+          "has(sandbag)",
+          "  item_in(flooded_cellar, sandbag)  (fact)",
+          "  visit(flooded_cellar)",
+          "    connected(snake_pit, flooded_cellar, none)",
+          "      passage(snake_pit, flooded_cellar, none)  (fact)",
+          "    visit(snake_pit)",
+          "      connected(hall_of_echoes, snake_pit, snakes)",
+          "        passage(hall_of_echoes, snake_pit, snakes)  (fact)",
+          "      counters(snakes, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(hall_of_echoes)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: item_in(flooded_cellar, sandbag).\nquery: has(sandbag).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "statement": "Indy can get a shield somewhere in the temple.",
+        "label": false,
+        "rag_only": true,
+        "logic_chain": false,
+        "query": "has(shield)",
+        "assume": [
+          "none"
+        ],
+        "trace": [
+          "could not prove has(shield)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: none.\nquery: has(shield).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "statement": "Indy can reach the waterfall exit.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "visit(waterfall_exit)",
+        "assume": [
+          "none"
+        ],
+        "trace": [
+          "visit(waterfall_exit)",
+          "  connected(boulder_run, waterfall_exit, none)",
+          "    passage(boulder_run, waterfall_exit, none)  (fact)",
+          "  visit(boulder_run)",
+          "    connected(idol_chamber, boulder_run, none)",
+          "      slide(idol_chamber, boulder_run)  (fact)",
+          "    visit(idol_chamber)",
+          "      connected(sun_gate, idol_chamber, sealed_door)",
+          "        passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "      counters(sealed_door, sun_amulet)  (fact)",
+          "      has(sun_amulet)",
+          "        item_in(crypt, sun_amulet)  (fact)",
+          "        visit(crypt)",
+          "          connected(spider_tunnel, crypt, darkness)",
+          "            passage(spider_tunnel, crypt, darkness)  (fact)",
+          "          counters(darkness, torch)  (fact)",
+          "          has(torch)",
+          "            item_in(hall_of_echoes, torch)  (fact)",
+          "            visit(hall_of_echoes)",
+          "              connected(entrance, hall_of_echoes, none)",
+          "                passage(entrance, hall_of_echoes, none)  (fact)",
+          "              visit(entrance)  (fact)",
+          "          visit(spider_tunnel)",
+          "            connected(hall_of_echoes, spider_tunnel, spiders)",
+          "              passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "            counters(spiders, torch)  (fact)",
+          "            has(torch)  (proved above)",
+          "            visit(hall_of_echoes)  (proved above)",
+          "      visit(sun_gate)",
+          "        connected(chasm_ledge, sun_gate, chasm)",
+          "          passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "        counters(chasm, whip)  (fact)",
+          "        has(whip)",
+          "          starts_with(whip)  (fact)",
+          "        visit(chasm_ledge)",
+          "          connected(crypt, chasm_ledge, none)",
+          "            passage(crypt, chasm_ledge, none)  (fact)",
+          "          visit(crypt)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: none.\nquery: visit(waterfall_exit).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "statement": "Getting from the chasm ledge to the sun gate requires the whip.",
+        "label": true,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "counters(chasm, Item), starts_with(Item)",
+        "assume": [
+          "passage(chasm_ledge, sun_gate, chasm)"
+        ],
+        "trace": [
+          "counters(chasm, whip)  (fact)",
+          "starts_with(whip)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: passage(chasm_ledge, sun_gate, chasm).\nquery: counters(chasm, Item), starts_with(Item).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "statement": "There is a way to go directly from the boulder run into the idol chamber.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "passage(boulder_run, idol_chamber, Hazard)",
+        "assume": [
+          "passage(boulder_run, idol_chamber, _)"
+        ],
+        "trace": [
+          "passage(boulder_run, idol_chamber, _0_156744)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: passage(boulder_run, idol_chamber, _).\nquery: passage(boulder_run, idol_chamber, Hazard).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "statement": "If Indy had brought a shield, he could get past the poison darts.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "counters(poison_darts, _)",
+        "assume": [
+          "has(shield)"
+        ],
+        "trace": [
+          "counters(poison_darts, shield)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: has(shield).\nquery: counters(poison_darts, _).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "statement": "Indy can get the sun amulet.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "has(sun_amulet)",
+        "assume": [
+          "none"
+        ],
+        "trace": [
+          "has(sun_amulet)",
+          "  item_in(crypt, sun_amulet)  (fact)",
+          "  visit(crypt)",
+          "    connected(spider_tunnel, crypt, darkness)",
+          "      passage(spider_tunnel, crypt, darkness)  (fact)",
+          "    counters(darkness, torch)  (fact)",
+          "    has(torch)",
+          "      item_in(hall_of_echoes, torch)  (fact)",
+          "      visit(hall_of_echoes)",
+          "        connected(entrance, hall_of_echoes, none)",
+          "          passage(entrance, hall_of_echoes, none)  (fact)",
+          "        visit(entrance)  (fact)",
+          "    visit(spider_tunnel)",
+          "      connected(hall_of_echoes, spider_tunnel, spiders)",
+          "        passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "      counters(spiders, torch)  (fact)",
+          "      has(torch)  (proved above)",
+          "      visit(hall_of_echoes)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: none.\nquery: has(sun_amulet).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "statement": "The torch protects against darkness.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "counters(darkness, torch)",
+        "assume": [
+          "item_in(hall_of_echoes, torch)"
+        ],
+        "trace": [
+          "counters(darkness, torch)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: item_in(hall_of_echoes, torch).\nquery: counters(darkness, torch).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "statement": "The passage between the crypt and the chasm ledge has no hazard.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "passage(crypt, chasm_ledge, none)",
+        "assume": [
+          "true"
+        ],
+        "trace": [
+          "passage(crypt, chasm_ledge, none)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: true.\nquery: passage(crypt, chasm_ledge, none).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "statement": "If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "visit(secret_vault), has(sandbag)",
+        "assume": [
+          "passage(entrance, secret_vault, none)"
+        ],
+        "trace": [
+          "visit(secret_vault)",
+          "  connected(entrance, secret_vault, none)",
+          "    passage(entrance, secret_vault, none)  (fact)",
+          "  visit(entrance)  (fact)",
+          "has(sandbag)",
+          "  item_in(flooded_cellar, sandbag)  (fact)",
+          "  visit(flooded_cellar)",
+          "    connected(snake_pit, flooded_cellar, none)",
+          "      passage(snake_pit, flooded_cellar, none)  (fact)",
+          "    visit(snake_pit)",
+          "      connected(hall_of_echoes, snake_pit, snakes)",
+          "        passage(hall_of_echoes, snake_pit, snakes)  (fact)",
+          "      counters(snakes, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(hall_of_echoes)  (proved above)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: passage(entrance, secret_vault, none).\nquery: visit(secret_vault), has(sandbag).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "statement": "At least one passage into the snake pit has no hazard.",
+        "label": true,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "passage(Passage, snake_pit, none)",
+        "assume": [
+          "passage(_, snake_pit, none)"
+        ],
+        "trace": [
+          "passage(_0_170437, snake_pit, none)  (fact)"
+        ],
+        "fixes": 2,
+        "attempts": [
+          {
+            "reply": "assume: passage(snake_pit, _, _).        % assume there is at least one passage into the snake pit\nquery: exists(Passage), passage(Passage, snake_pit, none).",
+            "error": "unknown predicate exists/1"
+          },
+          {
+            "reply": "assume: passage(_, snake_pit, none).        % assume there is at least one passage into the snake pit with no hazard\nquery: passage(Passage, snake_pit, none), Passage = Passage.",
+            "error": "cant read: ' = Passage.'"
+          },
+          {
+            "reply": "assume: passage(_, snake_pit, none).\nquery: passage(Passage, snake_pit, none).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "statement": "Crossing the chasm requires the sun amulet.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": true,
+        "query": "counters(chasm, Item), starts_with(Item)",
+        "assume": [
+          "passage(chasm_ledge, idol_chamber, sealed_door)"
+        ],
+        "trace": [
+          "counters(chasm, whip)  (fact)",
+          "starts_with(whip)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: passage(chasm_ledge, idol_chamber, sealed_door).\nquery: counters(chasm, Item), starts_with(Item).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "statement": "The idol chamber is directly connected to the waterfall exit.",
+        "label": false,
+        "rag_only": true,
+        "logic_chain": true,
+        "query": "connected(idol_chamber, waterfall_exit, _)",
+        "assume": [
+          "passage(idol_chamber, waterfall_exit, _).        % sealed_door or poison_darts or none"
+        ],
+        "trace": [
+          "connected(idol_chamber, waterfall_exit, _0_170570)",
+          "  passage(idol_chamber, waterfall_exit, _0_170570)  (fact)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: passage(idol_chamber, waterfall_exit, _).        % sealed_door or poison_darts or none\nquery: connected(idol_chamber, waterfall_exit, _).",
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "statement": "The torch protects against poison darts.",
+        "label": false,
+        "rag_only": false,
+        "logic_chain": false,
+        "query": "counters(poison_darts, torch)",
+        "assume": [
+          "item_in(idol_chamber, torch)"
+        ],
+        "trace": [
+          "could not prove counters(poison_darts, torch)"
+        ],
+        "fixes": 0,
+        "attempts": [
+          {
+            "reply": "assume: item_in(idol_chamber, torch).\nquery: counters(poison_darts, torch).",
+            "error": null
+          }
+        ]
+      }
+    ]
+  }
+}

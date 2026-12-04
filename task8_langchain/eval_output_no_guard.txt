@@ -1,0 +1,39 @@
+
+gemma4:e4b
+  # 1 rag-only X    logic-chain ok   fixes 0  visit(idol_chamber)
+  # 2 rag-only ok   logic-chain ok   fixes 0  has(sandbag)
+  # 3 rag-only X    logic-chain ok   fixes 0  has(shield)
+  # 4 rag-only ok   logic-chain ok   fixes 0  visit(waterfall_exit)
+  # 5 rag-only X    logic-chain ok   fixes 0  needs(chasm_ledge, sun_gate, whip)
+  # 6 rag-only ok   logic-chain ok   fixes 0  connected(boulder_run, idol_chamber, _), connected(idol_chamber, boulder_run, _)
+  # 7 rag-only X    logic-chain X    fixes 0  visit(idol_chamber), has(shield)
+  # 8 rag-only X    logic-chain ok   fixes 0  item_in(crypt, sun_amulet), visit(crypt)
+  # 9 rag-only ok   logic-chain ok   fixes 0  counters(darkness, torch)
+  #10 rag-only X    logic-chain ok   fixes 0  passage(crypt, chasm_ledge, none), connected(crypt, chasm_ledge, none)
+  #11 rag-only X    logic-chain ok   fixes 0  visit(secret_vault)
+  #12 rag-only X    logic-chain ok   fixes 1  connected(X, snake_pit, none)
+  #13 rag-only ok   logic-chain ok   fixes 0  needs(chasm_ledge, sun_gate, sun_amulet)
+  #14 rag-only ok   logic-chain ok   fixes 0  connected(idol_chamber, waterfall_exit, _), connected(waterfall_exit, idol_chamber, _)
+  #15 rag-only ok   logic-chain ok   fixes 0  counters(poison_darts, torch)
+
+llama3.1:8b
+  # 1 rag-only ok   logic-chain ok   fixes 0  visit(idol_chamber)
+  # 2 rag-only ok   logic-chain ok   fixes 0  has(sandbag)
+  # 3 rag-only X    logic-chain ok   fixes 0  has(shield)
+  # 4 rag-only ok   logic-chain ok   fixes 0  visit(waterfall_exit)
+  # 5 rag-only X    logic-chain ok   fixes 0  counters(chasm, Item), starts_with(Item)
+  # 6 rag-only ok   logic-chain X    fixes 0  passage(boulder_run, idol_chamber, Hazard)
+  # 7 rag-only ok   logic-chain ok   fixes 0  counters(poison_darts, _)
+  # 8 rag-only ok   logic-chain ok   fixes 0  has(sun_amulet)
+  # 9 rag-only ok   logic-chain ok   fixes 0  counters(darkness, torch)
+  #10 rag-only ok   logic-chain ok   fixes 0  passage(crypt, chasm_ledge, none)
+  #11 rag-only ok   logic-chain ok   fixes 0  visit(secret_vault), has(sandbag)
+  #12 rag-only ok   logic-chain ok   fixes 2  passage(Passage, snake_pit, none)
+  #13 rag-only ok   logic-chain X    fixes 0  counters(chasm, Item), starts_with(Item)
+  #14 rag-only X    logic-chain X    fixes 0  connected(idol_chamber, waterfall_exit, _)
+  #15 rag-only ok   logic-chain ok   fixes 0  counters(poison_darts, torch)
+
+| model | LLM + RAG only | LLM + RAG + backward chaining | queries that ran |
+|---|---|---|---|
+| gemma4:e4b | 47% | 93% | 100% |
+| llama3.1:8b | 80% | 80% | 100% |
