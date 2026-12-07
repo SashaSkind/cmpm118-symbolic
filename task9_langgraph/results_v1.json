@@ -1,0 +1,898 @@
+{
+  "gemma4:e4b": {
+    "summary": {
+      "model": "gemma4:e4b",
+      "task8_chain": 0.9333333333333333,
+      "graph": 0.8666666666666667,
+      "ran": 0.9333333333333333,
+      "extra_retrievals": 8,
+      "meaning_rejections": 13,
+      "fixes": 4
+    },
+    "rows": [
+      {
+        "id": 1,
+        "statement": "Indy can reach the idol chamber.",
+        "label": true,
+        "answer": true,
+        "query": "visit(idol_chamber)",
+        "assume": [],
+        "trace": [
+          "visit(idol_chamber)",
+          "  connected(sun_gate, idol_chamber, sealed_door)",
+          "    passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "  counters(sealed_door, sun_amulet)  (fact)",
+          "  has(sun_amulet)",
+          "    item_in(crypt, sun_amulet)  (fact)",
+          "    visit(crypt)",
+          "      connected(spider_tunnel, crypt, darkness)",
+          "        passage(spider_tunnel, crypt, darkness)  (fact)",
+          "      counters(darkness, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(spider_tunnel)",
+          "        connected(hall_of_echoes, spider_tunnel, spiders)",
+          "          passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "        counters(spiders, torch)  (fact)",
+          "        has(torch)  (proved above)",
+          "        visit(hall_of_echoes)  (proved above)",
+          "  visit(sun_gate)",
+          "    connected(chasm_ledge, sun_gate, chasm)",
+          "      passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "    counters(chasm, whip)  (fact)",
+          "    has(whip)",
+          "      starts_with(whip)  (fact)",
+          "    visit(chasm_ledge)",
+          "      connected(crypt, chasm_ledge, none)",
+          "        passage(crypt, chasm_ledge, none)  (fact)",
+          "      visit(crypt)  (proved above)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can reach the idol chamber.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: visit(idol_chamber) -> True",
+          "check_meaning: rejected (no: The program only checks if Indy can *visit* the idol chamber, but reaching t)",
+          "formulate",
+          "solve error: cant read: '?, idol_chamber, ?).'",
+          "formulate",
+          "solve: visit(idol_chamber) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 2,
+        "statement": "Indy can get the sandbag.",
+        "label": true,
+        "answer": true,
+        "query": "has(sandbag)",
+        "assume": [],
+        "trace": [
+          "has(sandbag)",
+          "  item_in(flooded_cellar, sandbag)  (fact)",
+          "  visit(flooded_cellar)",
+          "    connected(snake_pit, flooded_cellar, none)",
+          "      passage(snake_pit, flooded_cellar, none)  (fact)",
+          "    visit(snake_pit)",
+          "      connected(hall_of_echoes, snake_pit, snakes)",
+          "        passage(hall_of_echoes, snake_pit, snakes)  (fact)",
+          "      counters(snakes, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(hall_of_echoes)  (proved above)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get the sandbag.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: has(sandbag) -> True",
+          "check_meaning: rejected (no: The program only checks if Indy *currently* has the sandbag, while the state)",
+          "formulate",
+          "solve: has(sandbag) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 3,
+        "statement": "Indy can get a shield somewhere in the temple.",
+        "label": false,
+        "answer": false,
+        "query": "has(shield)",
+        "assume": [],
+        "trace": [
+          "could not prove has(shield)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get a shield somewhere in the temple.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: has(shield) -> False",
+          "check_meaning: rejected (no: The statement says Indy can *get* a shield somewhere in the temple (implying)",
+          "formulate",
+          "solve: has(shield) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 4,
+        "statement": "Indy can reach the waterfall exit.",
+        "label": true,
+        "answer": true,
+        "query": "visit(waterfall_exit)",
+        "assume": [],
+        "trace": [
+          "visit(waterfall_exit)",
+          "  connected(boulder_run, waterfall_exit, none)",
+          "    passage(boulder_run, waterfall_exit, none)  (fact)",
+          "  visit(boulder_run)",
+          "    connected(idol_chamber, boulder_run, none)",
+          "      slide(idol_chamber, boulder_run)  (fact)",
+          "    visit(idol_chamber)",
+          "      connected(sun_gate, idol_chamber, sealed_door)",
+          "        passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "      counters(sealed_door, sun_amulet)  (fact)",
+          "      has(sun_amulet)",
+          "        item_in(crypt, sun_amulet)  (fact)",
+          "        visit(crypt)",
+          "          connected(spider_tunnel, crypt, darkness)",
+          "            passage(spider_tunnel, crypt, darkness)  (fact)",
+          "          counters(darkness, torch)  (fact)",
+          "          has(torch)",
+          "            item_in(hall_of_echoes, torch)  (fact)",
+          "            visit(hall_of_echoes)",
+          "              connected(entrance, hall_of_echoes, none)",
+          "                passage(entrance, hall_of_echoes, none)  (fact)",
+          "              visit(entrance)  (fact)",
+          "          visit(spider_tunnel)",
+          "            connected(hall_of_echoes, spider_tunnel, spiders)",
+          "              passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "            counters(spiders, torch)  (fact)",
+          "            has(torch)  (proved above)",
+          "            visit(hall_of_echoes)  (proved above)",
+          "      visit(sun_gate)",
+          "        connected(chasm_ledge, sun_gate, chasm)",
+          "          passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "        counters(chasm, whip)  (fact)",
+          "        has(whip)",
+          "          starts_with(whip)  (fact)",
+          "        visit(chasm_ledge)",
+          "          connected(crypt, chasm_ledge, none)",
+          "            passage(crypt, chasm_ledge, none)  (fact)",
+          "          visit(crypt)  (proved above)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can reach the waterfall exit.' -> 6 clauses",
+          "grade: kept 2/6",
+          "retrieve #2 'Indy can reach the waterfall exit.' -> 12 clauses",
+          "grade: kept 11/12",
+          "formulate",
+          "solve: visit(waterfall_exit) -> True",
+          "check_meaning: rejected (no: The program only checks if Indy can reach the waterfall exit, but the proble)",
+          "formulate",
+          "solve: visit(waterfall_exit) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 5,
+        "statement": "Getting from the chasm ledge to the sun gate requires the whip.",
+        "label": true,
+        "answer": true,
+        "query": "needs(chasm_ledge, sun_gate, whip)",
+        "assume": [],
+        "trace": [
+          "needs(chasm_ledge, sun_gate, whip)",
+          "  connected(chasm_ledge, sun_gate, chasm)",
+          "    passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "  counters(chasm, whip)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Getting from the chasm ledge to the sun gate requires the whip.' -> 6 clauses",
+          "grade: kept 2/6",
+          "retrieve #2 'Getting from the chasm ledge to the sun gate requires the whip.' -> 12 clauses",
+          "grade: kept 2/12",
+          "retrieve #3 'Getting from the chasm ledge to the sun gate requires the whip.' -> 18 clauses",
+          "grade: kept 2/18",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, whip) -> True",
+          "check_meaning: rejected (no: The statement implies a path exists that requires the whip, while the query )",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, whip) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 6,
+        "statement": "There is a way to go directly from the boulder run into the idol chamber.",
+        "label": false,
+        "answer": false,
+        "query": "connected(boulder_run, idol_chamber, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(boulder_run, idol_chamber, _0)"
+        ],
+        "log": [
+          "retrieve #1 'There is a way to go directly from the boulder run into the idol chamber.' -> 6 clauses",
+          "grade: kept 6/6",
+          "formulate",
+          "solve: connected(boulder_run, idol_chamber, _), connected(idol_chamber, boulder_run, _) -> False",
+          "check_meaning: rejected (no: The statement \"There is a way to go directly from the boulder run into the i)",
+          "formulate",
+          "solve: connected(boulder_run, idol_chamber, _) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 7,
+        "statement": "If Indy had brought a shield, he could get past the poison darts.",
+        "label": true,
+        "answer": false,
+        "query": "connected(hall_of_echoes, idol_chamber, poison_darts), has(shield)",
+        "assume": [
+          "counters(poison_darts, shield)"
+        ],
+        "trace": [
+          "could not prove has(shield)"
+        ],
+        "log": [
+          "retrieve #1 'If Indy had brought a shield, he could get past the poison darts.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: visit(idol_chamber), has(shield) -> False",
+          "check_meaning: rejected (no: The statement implies that having a shield *enables* reaching the idol chamb)",
+          "formulate",
+          "solve: connected(hall_of_echoes, idol_chamber, poison_darts), has(shield) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 8,
+        "statement": "Indy can get the sun amulet.",
+        "label": true,
+        "answer": true,
+        "query": "visit(Room), item_in(Room, sun_amulet)",
+        "assume": [],
+        "trace": [
+          "visit(crypt)",
+          "  connected(chasm_ledge, crypt, none)",
+          "    passage(crypt, chasm_ledge, none)  (fact)",
+          "  visit(chasm_ledge)",
+          "    connected(crypt, chasm_ledge, none)",
+          "      passage(crypt, chasm_ledge, none)  (fact)",
+          "    visit(crypt)  (proved above)",
+          "item_in(crypt, sun_amulet)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get the sun amulet.' -> 6 clauses",
+          "grade: kept 5/6",
+          "formulate",
+          "solve: has(sun_amulet) -> True",
+          "check_meaning: rejected (no: The program only checks if Indy *has* the sun amulet at some point, but the )",
+          "formulate",
+          "solve: visit(Room), item_in(Room, sun_amulet) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 9,
+        "statement": "The torch protects against darkness.",
+        "label": true,
+        "answer": true,
+        "query": "counters(darkness, torch)",
+        "assume": [],
+        "trace": [
+          "counters(darkness, torch)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'The torch protects against darkness.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: counters(darkness, torch) -> True",
+          "check_meaning: rejected (no: The statement describes a protective relationship (\"protects against\"), whil)",
+          "formulate",
+          "solve: counters(darkness, torch) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 10,
+        "statement": "The passage between the crypt and the chasm ledge has no hazard.",
+        "label": true,
+        "answer": true,
+        "query": "connected(crypt, chasm_ledge, none), connected(chasm_ledge, crypt, none)",
+        "assume": [],
+        "trace": [
+          "connected(crypt, chasm_ledge, none)",
+          "  passage(crypt, chasm_ledge, none)  (fact)",
+          "connected(chasm_ledge, crypt, none)",
+          "  passage(crypt, chasm_ledge, none)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'The passage between the crypt and the chasm ledge has no hazard.' -> 6 clauses",
+          "grade: kept 2/6",
+          "retrieve #2 'The passage between the crypt and the chasm ledge has no hazard.' -> 12 clauses",
+          "grade: kept 1/12",
+          "retrieve #3 'The passage between the crypt and the chasm ledge has no hazard.' -> 18 clauses",
+          "grade: kept 2/18",
+          "formulate",
+          "solve: connected(crypt, chasm_ledge, none), connected(chasm_ledge, crypt, none) -> True",
+          "check_meaning: ok"
+        ]
+      },
+      {
+        "id": 11,
+        "statement": "If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.",
+        "label": true,
+        "answer": true,
+        "query": "visit(secret_vault)",
+        "assume": [
+          "connected(entrance, secret_vault, none)"
+        ],
+        "trace": [
+          "visit(secret_vault)",
+          "  connected(entrance, secret_vault, none)  (fact)",
+          "  visit(entrance)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: visit(secret_vault) -> True",
+          "check_meaning: rejected (no: The statement implies that *if* a safe passage exists, then Indy can reach t)",
+          "formulate",
+          "solve: visit(secret_vault) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 12,
+        "statement": "At least one passage into the snake pit has no hazard.",
+        "label": true,
+        "answer": null,
+        "query": null,
+        "assume": null,
+        "trace": [
+          "gave up: cant read: ' \\\\= snake_pit.'"
+        ],
+        "log": [
+          "retrieve #1 'At least one passage into the snake pit has no hazard.' -> 6 clauses",
+          "grade: kept 5/6",
+          "formulate",
+          "solve error: cant read: ' \\\\= snake_pit.'",
+          "formulate",
+          "solve error: cant read: ' \\\\= snake_pit.'",
+          "formulate",
+          "solve error: cant read: ' \\\\= snake_pit.'"
+        ]
+      },
+      {
+        "id": 13,
+        "statement": "Crossing the chasm requires the sun amulet.",
+        "label": false,
+        "answer": false,
+        "query": "counters(chasm, sun_amulet)",
+        "assume": [],
+        "trace": [
+          "could not prove counters(chasm, sun_amulet)"
+        ],
+        "log": [
+          "retrieve #1 'Crossing the chasm requires the sun amulet.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, sun_amulet) -> False",
+          "check_meaning: rejected (no: The statement implies a requirement for crossing the chasm, while the query )",
+          "formulate",
+          "solve: counters(chasm, sun_amulet) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 14,
+        "statement": "The idol chamber is directly connected to the waterfall exit.",
+        "label": false,
+        "answer": false,
+        "query": "connected(idol_chamber, waterfall_exit, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(idol_chamber, waterfall_exit, _0)"
+        ],
+        "log": [
+          "retrieve #1 'The idol chamber is directly connected to the waterfall exit.' -> 6 clauses",
+          "grade: kept 2/6",
+          "retrieve #2 'The idol chamber is directly connected to the waterfall exit.' -> 12 clauses",
+          "grade: kept 11/12",
+          "formulate",
+          "solve: connected(idol_chamber, waterfall_exit, _), connected(waterfall_exit, idol_chamber, _) -> False",
+          "check_meaning: rejected (no: The statement \"The idol chamber is directly connected to the waterfall exit\")",
+          "formulate",
+          "solve: connected(idol_chamber, waterfall_exit, _) -> False",
+          "check_meaning: ok"
+        ]
+      },
+      {
+        "id": 15,
+        "statement": "The torch protects against poison darts.",
+        "label": false,
+        "answer": false,
+        "query": "counters(poison_darts, torch)",
+        "assume": [],
+        "trace": [
+          "could not prove counters(poison_darts, torch)"
+        ],
+        "log": [
+          "retrieve #1 'The torch protects against poison darts.' -> 6 clauses",
+          "grade: kept 2/6",
+          "retrieve #2 'The torch protects against poison darts.' -> 12 clauses",
+          "grade: kept 2/12",
+          "retrieve #3 'The torch protects against poison darts.' -> 18 clauses",
+          "grade: kept 6/18",
+          "formulate",
+          "solve: counters(poison_darts, torch) -> False",
+          "check_meaning: rejected (no: The statement describes a protective relationship (\"The torch protects again)",
+          "formulate",
+          "solve: counters(poison_darts, torch) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      }
+    ]
+  },
+  "llama3.1:8b": {
+    "summary": {
+      "model": "llama3.1:8b",
+      "task8_chain": 0.5333333333333333,
+      "graph": 0.6666666666666666,
+      "ran": 0.7333333333333333,
+      "extra_retrievals": 1,
+      "meaning_rejections": 15,
+      "fixes": 19
+    },
+    "rows": [
+      {
+        "id": 1,
+        "statement": "Indy can reach the idol chamber.",
+        "label": true,
+        "answer": true,
+        "query": "visit(idol_chamber), passage(_, idol_chamber, _)",
+        "assume": [],
+        "trace": [
+          "visit(idol_chamber)",
+          "  connected(sun_gate, idol_chamber, sealed_door)",
+          "    passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "  counters(sealed_door, sun_amulet)  (fact)",
+          "  has(sun_amulet)",
+          "    item_in(crypt, sun_amulet)  (fact)",
+          "    visit(crypt)",
+          "      connected(spider_tunnel, crypt, darkness)",
+          "        passage(spider_tunnel, crypt, darkness)  (fact)",
+          "      counters(darkness, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(spider_tunnel)",
+          "        connected(hall_of_echoes, spider_tunnel, spiders)",
+          "          passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "        counters(spiders, torch)  (fact)",
+          "        has(torch)  (proved above)",
+          "        visit(hall_of_echoes)  (proved above)",
+          "  visit(sun_gate)",
+          "    connected(chasm_ledge, sun_gate, chasm)",
+          "      passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "    counters(chasm, whip)  (fact)",
+          "    has(whip)",
+          "      starts_with(whip)  (fact)",
+          "    visit(chasm_ledge)",
+          "      connected(crypt, chasm_ledge, none)",
+          "        passage(crypt, chasm_ledge, none)  (fact)",
+          "      visit(crypt)  (proved above)",
+          "passage(sun_gate, idol_chamber, sealed_door)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can reach the idol chamber.' -> 6 clauses",
+          "grade: kept 5/6",
+          "formulate",
+          "solve: visit(idol_chamber) -> True",
+          "check_meaning: rejected (No: The program only checks if Indy can reach the idol chamber at some point in )",
+          "formulate",
+          "solve: visit(idol_chamber), passage(_, idol_chamber, _) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 2,
+        "statement": "Indy can get the sandbag.",
+        "label": true,
+        "answer": null,
+        "query": null,
+        "assume": null,
+        "trace": [
+          "gave up: this is not a what-if statement, so do not write any assume lines"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get the sandbag.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: has(sandbag) -> True",
+          "check_meaning: rejected (No: The program only checks if Indy currently has the sandbag, whereas the state)",
+          "formulate",
+          "solve error: unknown name 'temple_room'",
+          "retrieve #2 'temple room' -> 16 clauses",
+          "grade: kept 7/16",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines"
+        ]
+      },
+      {
+        "id": 3,
+        "statement": "Indy can get a shield somewhere in the temple.",
+        "label": false,
+        "answer": false,
+        "query": "visit(R), item_in(R, shield)",
+        "assume": [],
+        "trace": [
+          "could not prove item_in(R, shield)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get a shield somewhere in the temple.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: has(shield) -> False",
+          "check_meaning: rejected (No: The program only checks if Indy currently has a shield, whereas the statemen)",
+          "formulate",
+          "solve: visit(R), item_in(R, shield) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 4,
+        "statement": "Indy can reach the waterfall exit.",
+        "label": true,
+        "answer": true,
+        "query": "visit(idol_chamber), connected(_, waterfall_exit, _)",
+        "assume": [],
+        "trace": [
+          "visit(idol_chamber)",
+          "  connected(sun_gate, idol_chamber, sealed_door)",
+          "    passage(sun_gate, idol_chamber, sealed_door)  (fact)",
+          "  counters(sealed_door, sun_amulet)  (fact)",
+          "  has(sun_amulet)",
+          "    item_in(crypt, sun_amulet)  (fact)",
+          "    visit(crypt)",
+          "      connected(spider_tunnel, crypt, darkness)",
+          "        passage(spider_tunnel, crypt, darkness)  (fact)",
+          "      counters(darkness, torch)  (fact)",
+          "      has(torch)",
+          "        item_in(hall_of_echoes, torch)  (fact)",
+          "        visit(hall_of_echoes)",
+          "          connected(entrance, hall_of_echoes, none)",
+          "            passage(entrance, hall_of_echoes, none)  (fact)",
+          "          visit(entrance)  (fact)",
+          "      visit(spider_tunnel)",
+          "        connected(hall_of_echoes, spider_tunnel, spiders)",
+          "          passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "        counters(spiders, torch)  (fact)",
+          "        has(torch)  (proved above)",
+          "        visit(hall_of_echoes)  (proved above)",
+          "  visit(sun_gate)",
+          "    connected(chasm_ledge, sun_gate, chasm)",
+          "      passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "    counters(chasm, whip)  (fact)",
+          "    has(whip)",
+          "      starts_with(whip)  (fact)",
+          "    visit(chasm_ledge)",
+          "      connected(crypt, chasm_ledge, none)",
+          "        passage(crypt, chasm_ledge, none)  (fact)",
+          "      visit(crypt)  (proved above)",
+          "connected(boulder_run, waterfall_exit, none)",
+          "  passage(boulder_run, waterfall_exit, none)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can reach the waterfall exit.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: connected(idol_chamber, waterfall_exit, _) -> False",
+          "check_meaning: rejected (no: The program only checks if there's a passage or slide from idol_chamber to w)",
+          "formulate",
+          "solve: visit(idol_chamber), connected(_, waterfall_exit, _) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 5,
+        "statement": "Getting from the chasm ledge to the sun gate requires the whip.",
+        "label": true,
+        "answer": true,
+        "query": "needs(chasm_ledge, sun_gate, whip)",
+        "assume": [],
+        "trace": [
+          "needs(chasm_ledge, sun_gate, whip)",
+          "  connected(chasm_ledge, sun_gate, chasm)",
+          "    passage(chasm_ledge, sun_gate, chasm)  (fact)",
+          "  counters(chasm, whip)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Getting from the chasm ledge to the sun gate requires the whip.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, whip) -> True",
+          "check_meaning: rejected (No: The program uses a specific rule (needs) that is not explicitly stated in th)",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, whip) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 6,
+        "statement": "There is a way to go directly from the boulder run into the idol chamber.",
+        "label": false,
+        "answer": false,
+        "query": "connected(boulder_run, idol_chamber, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(boulder_run, idol_chamber, _0)"
+        ],
+        "log": [
+          "retrieve #1 'There is a way to go directly from the boulder run into the idol chamber.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: passage(boulder_run, idol_chamber, none) -> False",
+          "check_meaning: rejected (no: The query only checks for a two-way passage with no hazard, but does not con)",
+          "formulate",
+          "solve: connected(boulder_run, idol_chamber, _) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 7,
+        "statement": "If Indy had brought a shield, he could get past the poison darts.",
+        "label": true,
+        "answer": true,
+        "query": "counters(poison_darts, Shield)",
+        "assume": [
+          "passage(hall_of_echoes, idol_chamber, poison_darts)"
+        ],
+        "trace": [
+          "counters(poison_darts, shield)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'If Indy had brought a shield, he could get past the poison darts.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: assume facts can't have variables: item_in(Indy, shield)",
+          "formulate",
+          "solve: counters(poison_darts, Shield) -> True",
+          "check_meaning: rejected (No: The program assumes Indy has a shield, but the query only checks if a shield)",
+          "formulate",
+          "solve: counters(poison_darts, Shield) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 8,
+        "statement": "Indy can get the sun amulet.",
+        "label": true,
+        "answer": true,
+        "query": "has(sun_amulet), visit(entrance)",
+        "assume": [],
+        "trace": [
+          "has(sun_amulet)",
+          "  item_in(crypt, sun_amulet)  (fact)",
+          "  visit(crypt)",
+          "    connected(spider_tunnel, crypt, darkness)",
+          "      passage(spider_tunnel, crypt, darkness)  (fact)",
+          "    counters(darkness, torch)  (fact)",
+          "    has(torch)",
+          "      item_in(hall_of_echoes, torch)  (fact)",
+          "      visit(hall_of_echoes)",
+          "        connected(entrance, hall_of_echoes, none)",
+          "          passage(entrance, hall_of_echoes, none)  (fact)",
+          "        visit(entrance)  (fact)",
+          "    visit(spider_tunnel)",
+          "      connected(hall_of_echoes, spider_tunnel, spiders)",
+          "        passage(hall_of_echoes, spider_tunnel, spiders)  (fact)",
+          "      counters(spiders, torch)  (fact)",
+          "      has(torch)  (proved above)",
+          "      visit(hall_of_echoes)  (proved above)",
+          "visit(entrance)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'Indy can get the sun amulet.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: has(sun_amulet) -> True",
+          "check_meaning: rejected (No: The program only checks if Indy currently has the sun amulet, whereas the st)",
+          "formulate",
+          "solve: has(sun_amulet), visit(entrance) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 9,
+        "statement": "The torch protects against darkness.",
+        "label": true,
+        "answer": null,
+        "query": null,
+        "assume": null,
+        "trace": [
+          "gave up: this is not a what-if statement, so do not write any assume lines"
+        ],
+        "log": [
+          "retrieve #1 'The torch protects against darkness.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: counters(darkness, torch) -> True",
+          "check_meaning: rejected (No: The program only checks if there's a passage that can be traversed by carryi)",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines"
+        ]
+      },
+      {
+        "id": 10,
+        "statement": "The passage between the crypt and the chasm ledge has no hazard.",
+        "label": true,
+        "answer": null,
+        "query": null,
+        "assume": null,
+        "trace": [
+          "gave up: cant read: ' = crypt. RoomB = ch'"
+        ],
+        "log": [
+          "retrieve #1 'The passage between the crypt and the chasm ledge has no hazard.' -> 6 clauses",
+          "grade: kept 5/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: passage(crypt, chasm_ledge, none) -> True",
+          "check_meaning: rejected (No: The program uses a specific predicate `passage(crypt, chasm_ledge, none)`, w)",
+          "formulate",
+          "solve error: cant read: ' = crypt, RoomB = ch'",
+          "formulate",
+          "solve error: cant read: ' = crypt. RoomB = ch'"
+        ]
+      },
+      {
+        "id": 11,
+        "statement": "If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.",
+        "label": true,
+        "answer": true,
+        "query": "visit(secret_vault), connected(A, secret_vault, _H)",
+        "assume": [
+          "passage(entrance, secret_vault, none)"
+        ],
+        "trace": [
+          "visit(secret_vault)",
+          "  connected(entrance, secret_vault, none)",
+          "    passage(entrance, secret_vault, none)  (fact)",
+          "  visit(entrance)  (fact)",
+          "connected(entrance, secret_vault, none)",
+          "  passage(entrance, secret_vault, none)  (fact)"
+        ],
+        "log": [
+          "retrieve #1 'If a safe passage led from the entrance to a secret vault, Indy could reach the secret vault.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve: visit(secret_vault) -> True",
+          "check_meaning: rejected (No: The program assumes a safe passage exists, but does not check if there are a)",
+          "formulate",
+          "solve: visit(secret_vault), connected(A, secret_vault, _H) -> True",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 12,
+        "statement": "At least one passage into the snake pit has no hazard.",
+        "label": true,
+        "answer": false,
+        "query": "passage(RoomA, snake_pit, none), passage(RoomB, snake_pit, none)",
+        "assume": [],
+        "trace": [
+          "could not prove passage(RoomA, snake_pit, none)"
+        ],
+        "log": [
+          "retrieve #1 'At least one passage into the snake pit has no hazard.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: list index out of range",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: passage(RoomA, snake_pit, none) -> False",
+          "check_meaning: rejected (No: The query only checks for a passage into the snake pit from RoomA, whereas t)",
+          "formulate",
+          "solve: passage(RoomA, snake_pit, none), passage(RoomB, snake_pit, none) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 13,
+        "statement": "Crossing the chasm requires the sun amulet.",
+        "label": false,
+        "answer": null,
+        "query": null,
+        "assume": null,
+        "trace": [
+          "gave up: this is not a what-if statement, so do not write any assume lines"
+        ],
+        "log": [
+          "retrieve #1 'Crossing the chasm requires the sun amulet.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: needs(chasm_ledge, sun_gate, sun_amulet) -> False",
+          "check_meaning: rejected (No: The program uses a specific rule (needs) that is not mentioned in the origin)",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines"
+        ]
+      },
+      {
+        "id": 14,
+        "statement": "The idol chamber is directly connected to the waterfall exit.",
+        "label": false,
+        "answer": false,
+        "query": "connected(idol_chamber, waterfall_exit, _)",
+        "assume": [],
+        "trace": [
+          "could not prove connected(idol_chamber, waterfall_exit, _0)"
+        ],
+        "log": [
+          "retrieve #1 'The idol chamber is directly connected to the waterfall exit.' -> 6 clauses",
+          "grade: kept 4/6",
+          "formulate",
+          "solve: connected(idol_chamber, waterfall_exit, _) -> False",
+          "check_meaning: rejected (no: The query only checks for a two-way passage (Hazard = _), but the statement )",
+          "formulate",
+          "solve: connected(idol_chamber, waterfall_exit, _) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      },
+      {
+        "id": 15,
+        "statement": "The torch protects against poison darts.",
+        "label": false,
+        "answer": false,
+        "query": "connected(hall_of_echoes, idol_chamber, poison_darts), counters(poison_darts, torch)",
+        "assume": [],
+        "trace": [
+          "could not prove counters(poison_darts, torch)"
+        ],
+        "log": [
+          "retrieve #1 'The torch protects against poison darts.' -> 6 clauses",
+          "grade: kept 3/6",
+          "formulate",
+          "solve error: this is not a what-if statement, so do not write any assume lines",
+          "formulate",
+          "solve: counters(poison_darts, torch) -> False",
+          "check_meaning: rejected (No: The program only checks if there's a passage that can be traversed with the )",
+          "formulate",
+          "solve: connected(hall_of_echoes, idol_chamber, poison_darts), counters(poison_darts, torch) -> False",
+          "check_meaning: still no, keeping it"
+        ]
+      }
+    ]
+  }
+}
